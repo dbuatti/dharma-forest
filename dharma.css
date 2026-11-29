@@ -232,3 +232,41 @@ button.submit:hover { background: var(--indigo-soft); }
 
 footer { text-align: center; font-size: .74rem; letter-spacing: .08em; color: var(--muted); padding: 0 20px 40px; }
 a { color: var(--indigo); }
+
+/* UI/UX improvements */
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 100;
+  background: var(--indigo); color: #fff; padding: 10px 16px;
+  font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus { left: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--indigo); outline-offset: 2px;
+}
+button:focus-visible, .tabbar button:focus-visible { outline-offset: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* 4-column metric row (planning page) */
+.metrics.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .metrics.four { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .metrics.four { grid-template-columns: 1fr; } }
+
+/* Hero on small screens */
+@media (max-width: 640px) { .hero { min-height: 300px; padding-bottom: 48px; } }
+
+/* Better touch targets for nav */
+.nav a { min-height: 28px; display: inline-flex; align-items: center; }
+
+/* Research row focus */
+.res:focus-within { background: var(--paper); border-radius: var(--radius); }
+
+/* Form success state */
+.done.show { display: block; }
+
+/* Muted meta text, slightly darker for contrast */
+.rmeta { color: #7a7881; }
