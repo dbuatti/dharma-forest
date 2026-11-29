@@ -208,6 +208,7 @@ td.who { width: 100px; color: var(--muted); }
 .field { display: block; margin-bottom: 18px; }
 .field > span:first-child { display: block; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--indigo); margin-bottom: 7px; }
 .field .hint { display: block; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: .8rem; color: var(--muted); margin-top: 4px; }
+.field-error { display: block; color: #b33a3a; font-size: .78rem; margin-top: 4px; min-height: 1em; }
 input[type=text], input[type=email], input[type=tel], textarea, select {
   width: 100%; font: inherit; font-size: .95rem; color: var(--ink);
   background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 11px 13px;

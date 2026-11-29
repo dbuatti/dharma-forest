@@ -97,10 +97,10 @@
     <section class="card">
       <h2 class="section">First, the essentials</h2>
       <div class="row2">
-        <label class="field"><span>Your name</span><input type="text" name="name" placeholder="First and last name" required minlength="2" autocomplete="name"></label>
-        <label class="field"><span>Email</span><input type="email" name="email" placeholder="you@example.com" required autocomplete="email"></label>
+        <label class="field"><span>Your name</span><input type="text" name="name" placeholder="First and last name" required minlength="2" autocomplete="name" aria-describedby="err-name"><span class="field-error" id="err-name" aria-live="polite"></span></label>
+        <label class="field"><span>Email</span><input type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-describedby="err-email"><span class="field-error" id="err-email" aria-live="polite"></span></label>
       </div>
-      <label class="field"><span>Phone</span><input type="tel" name="phone" placeholder="04..." inputmode="tel" autocomplete="tel" pattern="^04\\d{8}$" title="Australian mobile, 10 digits starting with 04"><span class="hint">Optional, only if you are happy for us to call or text.</span></label>
+      <label class="field"><span>Phone</span><input type="tel" name="phone" placeholder="04..." inputmode="tel" autocomplete="tel" pattern="^04\\d{8}$" title="Australian mobile, 10 digits starting with 04" aria-describedby="err-phone"><span class="field-error" id="err-phone" aria-live="polite"></span><span class="hint">Optional, only if you are happy for us to call or text.</span></label>
     </section>
 
     <section class="card" role="group" aria-labelledby="heading-commitment">
@@ -184,6 +184,20 @@
   phoneInput.addEventListener('input', () => {
     const v = phoneInput.value.trim();
     phoneInput.setCustomValidity(v === '' || /^04\\d{8}$/.test(v) ? '' : 'Australian mobile, 10 digits starting with 04.');
+  });
+
+  // Inline validation messages (additive, does not override the forms agent logic)
+  function syncFieldError(input, errorId) {
+    const el = document.getElementById(errorId);
+    if (!el) return;
+    const msg = input.validationMessage || '';
+    el.textContent = msg;
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  }
+  [nameInput, form.querySelector('input[name="email"]'), phoneInput].forEach((inp) => {
+    const errId = 'err-' + inp.name;
+    inp.addEventListener('input', () => syncFieldError(inp, errId));
+    inp.addEventListener('blur', () => syncFieldError(inp, errId));
   });
   if (location.hash === '#sent') {
     done.classList.add('show');
