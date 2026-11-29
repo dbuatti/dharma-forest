@@ -51,7 +51,6 @@
 </script>
 <title>Dharma Circle Retreats, Sign Up</title>
 <link rel="stylesheet" href="dharma.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -227,42 +226,14 @@
     errorEl.textContent = '';
     try {
       const formData = new FormData(form);
-      // Best-effort: also store the sign-up in Supabase for the admin view.
-      // Does not block submission; FormSubmit remains the reliable path.
-      const sbPromise = (async () => {
-        try {
-          const c = window.supabase.createClient('https://aiovxhqiwcmgtnnwpcxn.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpb3Z4aHFpd2NtZ3RubndwY3huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgyNzM2MDcsImV4cCI6MjA4Mzg0OTYwN30.KSrFa8jB9JStxJvhb30ypbQi_XLlzd-8piEKce4cIXY');
-          const events = formData.getAll('event');
-          await c.from('signups').insert({
-            name: formData.get('name'),
-            email: formData.get('email'),
-            phone: formData.get('phone') || null,
-            commitment: formData.get('commitment'),
-            places: formData.get('places') ? parseInt(formData.get('places'), 10) : null,
-            event: events.length ? events : null,
-            which: formData.get('which') || null,
-            dietary: formData.get('dietary') || null,
-            needs_accommodation: formData.get('needs_accommodation') === 'on',
-            accommodation: formData.get('accommodation') || null,
-            needs: formData.get('needs') || null,
-            before: formData.get('before') || null,
-            referral: formData.get('referral') || null,
-            consent: formData.get('consent') === 'on',
-            confirm: formData.get('confirm') === 'on',
-            message: formData.get('message') || null,
-            _honey: formData.get('_honey') || null
-          });
-        } catch (e) { console.warn('Supabase insert (best-effort) failed:', e); }
-      })();
-
+      // Responses go to the retreat inbox via FormSubmit. The admin viewer is
+      // being reworked separately; the form must never hold a database key.
       const ajaxUrl = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
       const res = await fetch(ajaxUrl, {
         method: 'POST',
         body: formData,
         headers: { 'Accept': 'application/json' }
       });
-      // Supabase insert is best-effort and must not delay the success UI.
-      sbPromise.catch(() => {});
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.message || 'Request failed');
       done.classList.add('show');
