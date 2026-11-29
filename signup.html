@@ -87,10 +87,25 @@
   <section class="card" style="text-align:center;padding:40px 28px">
     <h2 class="section" style="text-align:center">Sign up</h2>
     <p style="max-width:520px;margin:0 auto 22px;color:var(--muted)">We use a simple form to collect your details. You can let us know if you would like a place, ask a question, or stay in the loop for future retreats. No pressure either way, and you can change your mind.</p>
-    <a class="submit" href="https://tally.so/r/LDpoRz" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Sign up with Tally</a>
-    <p class="note">Your details go to the Dharma Circle retreat inbox. We will only use them for retreats and gatherings, and you can ask us to remove them at any time.</p>
+    <div class="tally-embed" style="max-width:760px;margin:0 auto;">
+      <iframe
+        data-tally-src="https://tally.so/embed/LDpoRz?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
+        loading="lazy"
+        width="100%"
+        height="600"
+        frameborder="0"
+        title="Dharma Circle Retreats sign-up form"
+        style="border:0;margin:0;width:100%;min-height:600px;"
+      ></iframe>
+    </div>
+    <p class="note">If the form does not appear, <a href="https://tally.so/r/LDpoRz" target="_blank" rel="noopener">open the sign-up form here</a>. Your details go to the Dharma Circle retreat inbox. We will only use them for retreats and gatherings, and you can ask us to remove them at any time.</p>
   </section>
 </main></main>
+
+  (function () {
+    var f = document.querySelector('iframe[data-tally-src]');
+    if (f) { f.src = f.getAttribute('data-tally-src'); }
+  })();
 
 <footer>Warmly, Dharma Circle Retreats</footer>
 
