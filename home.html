@@ -16,14 +16,15 @@
   /* Gate */
   .gate-wrap{max-width:32rem;margin:clamp(2rem,8vh,4rem) auto;padding:0 1.1rem 2rem;}
   .gate-card{background:#fff;border-radius:14px;padding:clamp(1.4rem,5vw,2rem);box-shadow:0 8px 30px rgba(40,44,66,.1);}
-  .gate-card h1{margin:0 0 .5rem;font-size:clamp(1.4rem,6vw,1.7rem);color:#2c3047;}
-  .gate-card p{color:#5b5f72;line-height:1.55;}
+  .gate-card h1{margin:0 0 .5rem;font-size:clamp(1.4rem,6vw,1.7rem);color:var(--indigo);}
+  .gate-card p{color:var(--muted);line-height:1.55;}
   .gate-row{display:flex;gap:.6rem;margin-top:1.2rem;}
-  .gate-row input{flex:1;min-width:0;padding:.8rem .9rem;border:1px solid #c9cbd6;border-radius:8px;font-size:16px;} /* 16px stops iOS zoom-on-focus */
-  .gate-row button{padding:.8rem 1.15rem;border:0;border-radius:8px;background:#434762;color:#fff;font-size:1rem;cursor:pointer;min-height:46px;}
-  .gate-row button:hover{background:#353852;}
+  .gate-row input{flex:1;min-width:0;padding:.8rem .9rem;border:1px solid var(--line);border-radius:8px;font-size:16px;color:var(--ink);background:#fff;} /* 16px stops iOS zoom-on-focus */
+  .gate-row input:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 2px rgba(46,50,86,.12);}
+  .gate-row button{padding:.8rem 1.15rem;border:0;border-radius:8px;background:var(--indigo);color:#fff;font-size:1rem;cursor:pointer;min-height:46px;}
+  .gate-row button:hover{background:var(--indigo-soft);}
   .gate-msg{min-height:1.3rem;margin-top:.8rem;color:#b33a3a;font-size:.9rem;}
-  .loading{text-align:center;padding:3rem 1rem;color:#5b5f72;}
+  .loading{text-align:center;padding:3rem 1rem;color:var(--muted);}
 
   /* Lock control: bottom bar on phones so it never floats over the last link */
   .gate-lock{position:fixed;right:1rem;bottom:1rem;z-index:50;}
