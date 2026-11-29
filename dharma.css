@@ -1,15 +1,15 @@
 /* Dharma Circle visual language, adapted for the planting day pages */
 :root {
-  --paper: #f6f6f6;
+  --paper: #fbfaf9;
   --white: #ffffff;
-  --ink: #272727;
-  --indigo: #2e3256;
-  --indigo-soft: #434877;
-  --muted: #6b6b73;
-  --line: #dcdce2;
-  --teal: #b7d7d3;
-  --teal-deep: #7caaa4;
-  --radius: 3px;
+  --ink: #3a3a42;
+  --indigo: #434762;
+  --indigo-soft: #6a6e89;
+  --muted: #8a8891;
+  --line: #e8e5e4;
+  --teal: #d6e6e2;
+  --teal-deep: #9cbcb6;
+  --radius: 8px;
 }
 
 * { box-sizing: border-box; }
@@ -28,15 +28,15 @@ body {
 /* Hero */
 .hero {
   position: relative;
-  min-height: 340px;
+  min-height: 380px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   background:
-    linear-gradient(180deg, rgba(46,50,86,.18) 0%, rgba(46,50,86,.34) 100%),
-    linear-gradient(135deg, #c5b8c6 0%, #9c93ac 45%, #6e6885 100%);
+    linear-gradient(180deg, rgba(70,68,88,.10) 0%, rgba(70,68,88,.22) 100%),
+    linear-gradient(135deg, #ded7dd 0%, #c6bfce 45%, #9a94ab 100%);
   color: #fff;
-  padding: 0 0 56px;
+  padding: 0 0 64px;
   overflow: hidden;
 }
 .hero::before {
@@ -44,15 +44,16 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 60% 30% at 68% 28%, rgba(255,214,193,.45), transparent 70%),
-    radial-gradient(ellipse 80% 40% at 20% 90%, rgba(30,30,55,.45), transparent 70%);
+    radial-gradient(ellipse 60% 32% at 68% 26%, rgba(255,226,208,.5), transparent 72%),
+    radial-gradient(ellipse 90% 45% at 18% 92%, rgba(52,48,72,.28), transparent 72%);
 }
 .hero::after {
   content: "";
   position: absolute;
-  left: -5%; right: -5%; bottom: -10%; height: 55%;
-  background: rgba(38,38,62,.55);
-  clip-path: polygon(0 58%, 18% 34%, 34% 52%, 52% 18%, 70% 46%, 86% 28%, 100% 50%, 100% 100%, 0 100%);
+  left: -5%; right: -5%; bottom: -14%; height: 48%;
+  background: rgba(58,54,78,.30);
+  filter: blur(2px);
+  clip-path: polygon(0 62%, 18% 42%, 34% 58%, 52% 30%, 70% 54%, 86% 38%, 100% 58%, 100% 100%, 0 100%);
 }
 .hero-inner { position: relative; z-index: 2; width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 28px; }
 .hero .eyebrow {

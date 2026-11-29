@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dharma Circle Retreats, Sign Up</title>
+<link rel="stylesheet" href="dharma.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="topbar">
+    <a class="brand" href="https://www.dharmacircle.com.au/" target="_blank" rel="noopener">Dharma Circle</a>
+    <nav class="nav">
+      <a href="index.html">Research</a>
+      <a href="planning.html">Planning</a>
+      <a href="suppliers.html">Trees</a>
+      <a class="active" href="signup.html">Sign up</a>
+    </nav>
+  </div>
+  <div class="hero-inner">
+    <p class="eyebrow">Dharma Circle Retreats</p>
+    <h1>Retreats and gatherings</h1>
+    <p class="mantra">The heart of freedom is love.</p>
+  </div>
+</header>
+
+<main class="wrap narrow">
+
+  <section class="card">
+    <h2 class="section">The gathering</h2>
+    <p>Dharma Circle Retreats have emerged from, and are continuously inspired by, the journey of discovering what it is to be human. Shaped by yogic and Buddhist teachings, these gatherings offer space to unwind and drop into the intimacy of deep inquiry.</p>
+    <p>Our next gathering is a Dharma Forest planting day. We plant together, with meditation and a Dharma yarn to begin and end the day. It is simple, welcoming and unhurried. You are welcome to come alone or bring family and friends.</p>
+    <div class="facts">
+      <span class="fact">Sunday 6 December 2026</span>
+      <span class="fact">10am to 5pm</span>
+      <span class="fact">Amherst</span>
+      <span class="fact">With Samantha Coker-Godson</span>
+    </div>
+    <p class="note">If you would like to help on the day, or you have a question before you decide, let us know below.</p>
+  </section>
+
+  <div class="callout">When you send this form, your details go to the Dharma Circle retreat inbox. We will only use them to get in touch about retreats and gatherings, and you can ask us to remove them at any time.</div>
+
+  <form id="signup" action="https://formsubmit.co/c9874a03fed24d5c62ffb1f338c5500e" method="POST">
+    <input type="hidden" name="_subject" value="Dharma retreat, sign up">
+    <input type="hidden" name="_replyto" value="email">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://dbuatti.github.io/dharma-forest/signup.html">
+
+    <section class="card">
+      <h2 class="section">First, the essentials</h2>
+      <div class="row2">
+        <label class="field"><span>Your name</span><input type="text" name="name" placeholder="First and last name" required></label>
+        <label class="field"><span>Email</span><input type="email" name="email" placeholder="you@example.com" required></label>
+      </div>
+      <label class="field"><span>Phone</span><input type="tel" name="phone" placeholder="04..."><span class="hint">Optional, only if you are happy for us to call or text.</span></label>
+    </section>
+
+    <section class="card">
+      <h2 class="section">What would you like?</h2>
+      <label class="choice"><input type="radio" name="commitment" value="booking" checked><b>I would like a place</b><small>Please let us know how many places you need below.</small></label>
+      <label class="choice"><input type="radio" name="commitment" value="interested"><b>I am interested, keep me posted</b><small>No commitment. We will let you know when the next retreat or gathering is on.</small></label>
+      <label class="choice"><input type="radio" name="commitment" value="question"><b>I have a question</b><small>Type it in the space at the bottom and we will get back to you.</small></label>
+      <label class="field" style="margin-top:18px"><span>How many places?</span><select name="places"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    </section>
+
+    <section class="card">
+      <h2 class="section">Which gathering?</h2>
+      <div class="events">
+        <div class="ev"><input type="checkbox" id="e1" name="event" value="Dharma Forest planting day"><label for="e1">Dharma Forest planting day, Sun 6 Dec, Amherst</label></div>
+        <div class="ev"><input type="checkbox" id="e2" name="event" value="Future retreats"><label for="e2">Future retreats, keep me in the loop</label></div>
+        <div class="ev"><input type="checkbox" id="e3" name="event" value="Something else"><label for="e3">Something else</label></div>
+      </div>
+      <label class="field" style="margin-top:20px"><span>If there is a particular retreat you are asking about, which one?</span><input type="text" name="which" placeholder="For example, a day retreat or an overnight retreat"></label>
+    </section>
+
+    <section class="card">
+      <h2 class="section">To look after you</h2>
+      <label class="field"><span>Dietary needs</span><input type="text" name="dietary" placeholder="For example, gluten free, vegetarian, allergies"><span class="hint">This helps us plan food. Please include anything we should know.</span></label>
+
+      <label class="checkline" style="margin:18px 0"><input type="checkbox" id="needs-accom" name="needs_accommodation"><span>I need accommodation</span></label>
+
+      <div id="accommodation-fields" class="hidden" style="border-left:2px solid var(--teal-deep);padding-left:18px;margin:6px 0 18px">
+        <label class="field"><span>Accommodation preference</span><select name="accommodation"><option value="">No preference</option><option>Male</option><option>Female</option><option>Shared, happy with either</option><option>I will arrange my own</option></select></label>
+      </div>
+
+      <label class="field"><span>Anything you need to feel comfortable coming?</span><textarea name="needs" placeholder="Accessibility, practical needs, or anything else you would like us to know"></textarea></label>
+      <label class="field"><span>Have you been to a Sangha retreat before?</span><select name="before"><option value="">Please choose</option><option>Yes</option><option>No, this would be my first</option><option>Not sure</option></select><span class="hint">This helps us keep our list current.</span></label>
+      <label class="field"><span>Who invited you? <span class="hint">optional</span></span><input type="text" name="referral" placeholder="A name is enough"></label>
+    </section>
+
+    <section class="card">
+      <h2 class="section">Keeping in touch</h2>
+      <label class="checkline"><input type="checkbox" name="consent" checked><span>I am happy to be contacted about future retreats and gatherings.</span></label>
+      <label class="checkline"><input type="checkbox" name="confirm"><span>I understand I can let you know if my plans change.</span></label>
+      <label class="field" style="margin-top:20px"><span>Your question or anything else you would like to say</span><textarea name="message" placeholder="We read every message"></textarea></label>
+      <button class="submit" type="submit">Send my details</button>
+      <div class="done" id="done">Thank you, your details are on their way. We will be in touch soon with the next steps.</div>
+      <p class="note">We will only use these details for retreats and gatherings. You can ask us to remove them at any time.</p>
+    </section>
+  </form>
+</main>
+
+<footer>Warmly, Daniele</footer>
+
+<script>
+  const needsAccom = document.getElementById('needs-accom');
+  const accomFields = document.getElementById('accommodation-fields');
+  const accomSelect = accomFields.querySelector('select');
+  function syncAccommodation() {
+    accomFields.classList.toggle('hidden', !needsAccom.checked);
+    accomSelect.disabled = !needsAccom.checked;
+    if (!needsAccom.checked) accomSelect.value = '';
+  }
+  needsAccom.addEventListener('change', syncAccommodation);
+  syncAccommodation();
+
+  const form = document.getElementById('signup');
+  form.addEventListener('submit', () => {
+    const submit = form.querySelector('button.submit');
+    submit.disabled = true;
+    submit.textContent = 'Sending...';
+  });
+</script>
+</body>
+</html>
