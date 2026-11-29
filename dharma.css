@@ -305,6 +305,19 @@ button:focus-visible, .tabbar button:focus-visible { outline-offset: 1px; }
 /* Muted meta text, slightly darker for contrast */
 .rmeta { color: #7a7881; }
 
+/* Back to top */
+.back-to-top {
+  position: fixed; right: 16px; bottom: 16px; z-index: 60;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--indigo); color: #fff; border: 0; cursor: pointer;
+  font-size: 1.1rem; line-height: 1; display: grid; place-items: center;
+  box-shadow: 0 4px 12px rgba(40,44,66,.25);
+  opacity: 0; pointer-events: none; transform: translateY(8px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .back-to-top { transition: none; } }
+
 /* Print styles, for printing the planting guide / checklists */
 @media print {
   .topbar, .skip-link, .tabbar { display: none !important; }
