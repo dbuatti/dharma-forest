@@ -5,7 +5,7 @@
   --ink: #3a3a42;
   --indigo: #434762;
   --indigo-soft: #6a6e89;
-  --muted: #8a8891;
+  --muted: #6b6970;
   --line: #e8e5e4;
   --teal: #d6e6e2;
   --teal-deep: #9cbcb6;
@@ -64,8 +64,10 @@ body {
   font-size: clamp(1.9rem, 4vw, 2.9rem);
   line-height: 1.2; font-weight: 400; letter-spacing: -.01em;
   margin: 0 0 10px;
+  text-shadow: 0 1px 2px rgba(0,0,0,.18);
 }
-.hero .mantra { font-size: 1.05rem; font-weight: 300; opacity: .92; margin: 0; }
+.hero .mantra { font-size: 1.05rem; font-weight: 300; opacity: .92; margin: 0; text-shadow: 0 1px 2px rgba(0,0,0,.18); }
+.hero .eyebrow { text-shadow: 0 1px 2px rgba(0,0,0,.18); }
 
 /* Topbar */
 .topbar {
@@ -270,3 +272,18 @@ button:focus-visible, .tabbar button:focus-visible { outline-offset: 1px; }
 
 /* Muted meta text, slightly darker for contrast */
 .rmeta { color: #7a7881; }
+
+/* Print styles, for printing the planting guide / checklists */
+@media print {
+  .topbar, .skip-link, .tabbar { display: none !important; }
+  .hero { min-height: 0; background: none; color: var(--ink); padding: 0 0 12px; }
+  .hero::before, .hero::after { display: none; }
+  .hero h1, .hero .mantra, .hero .eyebrow { color: var(--ink); text-shadow: none; }
+  .brand, .nav { color: var(--ink); }
+  body { background: #fff; font-size: 11pt; }
+  .card { break-inside: avoid; border: 1px solid #ccc; }
+  .hidden { display: none !important; }
+  a { color: var(--ink); text-decoration: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .75em; color: var(--muted); }
+  footer { display: none; }
+}
