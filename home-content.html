@@ -71,3 +71,14 @@
 </main>
 
 <footer>Dharma Circle, The heart of freedom is love. <span style="opacity:.5">· <a href="signup.html" style="color:inherit">sign up</a></span></footer>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" style="left:1rem;right:auto;">↑</button>
+<script>
+  (function () {
+    var btn = document.getElementById('backToTop');
+    if (!btn) return;
+    function update() { btn.classList.toggle('show', window.scrollY > 400); }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+    btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  })();
+</script>
