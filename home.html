@@ -6,145 +6,19 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#434762">
 <meta name="color-scheme" content="light">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
-<title>Dharma Forest, Private Home</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet"></noscript>
+<title>Dharma Circle, Private Home</title>
 <link rel="stylesheet" href="dharma.css">
-<style>
-  /* Gate */
-  .gate-wrap{max-width:32rem;margin:clamp(2rem,8vh,4rem) auto;padding:0 1.1rem 2rem;}
-  .gate-card{background:#fff;border-radius:14px;padding:clamp(1.4rem,5vw,2rem);box-shadow:0 8px 30px rgba(40,44,66,.1);}
-  .gate-card h1{margin:0 0 .5rem;font-size:clamp(1.4rem,6vw,1.7rem);color:var(--indigo);}
-  .gate-card p{color:var(--muted);line-height:1.55;}
-  .gate-row{display:flex;gap:.6rem;margin-top:1.2rem;}
-  .gate-row input{flex:1;min-width:0;padding:.8rem .9rem;border:1px solid var(--line);border-radius:8px;font-size:16px;color:var(--ink);background:#fff;} /* 16px stops iOS zoom-on-focus */
-  .gate-row input:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 2px rgba(46,50,86,.12);}
-  .gate-row button{padding:.8rem 1.15rem;border:0;border-radius:8px;background:var(--indigo);color:#fff;font-size:1rem;cursor:pointer;min-height:46px;}
-  .gate-row button:hover{background:var(--indigo-soft);}
-  .gate-msg{min-height:1.3rem;margin-top:.8rem;color:#b33a3a;font-size:.9rem;}
-  .loading{text-align:center;padding:3rem 1rem;color:var(--muted);}
-
-  /* Lock control: bottom bar on phones so it never floats over the last link */
-  .gate-lock{position:fixed;right:1rem;bottom:1rem;z-index:50;}
-  .gate-lock button{background:rgba(40,44,66,.88);color:#fff;border:0;border-radius:20px;padding:.55rem 1rem;font-size:.85rem;cursor:pointer;min-height:40px;}
-
-  /* Dashboard content, mobile refinements (fragment is injected into #app) */
-  #app .topbar{padding:16px 18px;gap:8px 14px;flex-wrap:wrap;}
-  #app .brand{font-size:.72rem;}
-  #app .nav{gap:6px 14px;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;padding-bottom:2px;scrollbar-width:none;}
-  #app .nav::-webkit-scrollbar{display:none;}
-  #app .nav a{font-size:.64rem;white-space:nowrap;min-height:34px;padding-bottom:2px;}
-  #app .hero-inner{padding:0 18px;}
-  #app .hero h1{font-size:clamp(1.9rem,8vw,2.9rem);}
-  #app .wrap{padding:30px 18px 60px;}
-  #app .lead{font-size:1rem;}
-  #app .grid{gap:14px;}
-  #app .guard-item{gap:10px;padding:12px 0;}
-  #app .guard-item .ico{width:30px;height:30px;flex-basis:30px;font-size:.9rem;}
-  #app .guard-item b{font-size:.9rem;}
-  #app .guard-item span{font-size:.82rem;line-height:1.45;}
-  #app .details{gap:10px 16px;}
-  #app .detail dt{font-size:.62rem;}
-  #app .detail dd{font-size:.9rem;}
-  #app footer{padding:0 18px 32px;}
-
-  @media (max-width:420px){
-    .gate-row{flex-direction:column;}
-    .gate-row button{width:100%;}
-    .gate-lock{left:0;right:0;bottom:0;text-align:center;}
-    .gate-lock button{border-radius:0;width:100%;min-height:44px;}
-    #app .wrap{padding-bottom:88px;} /* room for the bottom lock bar */
-  }
-</style>
+<meta http-equiv="refresh" content="0; url=https://dharma-circle-private.vercel.app/">
+<script>location.replace('https://dharma-circle-private.vercel.app/' + location.search + location.hash);</script>
 </head>
 <body>
-
-<div id="app" class="loading" role="status" aria-live="polite">Loading…</div>
-<div id="lock" class="gate-lock hidden"><button type="button" id="lockBtn">Lock</button></div>
-
-<script>
-(function () {
-  var KEY = 'dharma-forest-home-unlocked';
-  var PASS = 'dharmacircleretreats';
-  var app = document.getElementById('app');
-  var lock = document.getElementById('lock');
-
-  function showGate(msg) {
-    app.className = 'gate-wrap';
-    app.innerHTML =
-      '<div class="gate-card">' +
-        '<h1>Private home</h1>' +
-        '<p>This page is for you. Enter the password to see your start page with the most important links and what each one is for.</p>' +
-        '<p style="font-size:.85rem;color:var(--muted);margin-top:-.25rem;">No password? Ask Daniele.</p>' +
-        '<div class="gate-row">' +
-          '<input type="password" id="pw" placeholder="Password" autocomplete="current-password" aria-label="Password" aria-describedby="msg" required>' +
-          '<button type="button" id="togglePw" aria-label="Show password" aria-pressed="false" style="padding:.8rem .7rem;border:1px solid #c9cbd6;border-radius:8px;background:#fff;cursor:pointer;min-height:46px;">Show</button>' +
-          '<button type="button" id="go">Open</button>' +
-        '</div>' +
-        '<div class="gate-msg" id="msg" role="alert" aria-live="assertive">' + (msg || '') + '</div>' +
-      '</div>';
-    var input = document.getElementById('pw');
-    var go = document.getElementById('go');
-    var msg = document.getElementById('msg');
-    var toggle = document.getElementById('togglePw');
-    if (toggle) {
-      toggle.addEventListener('click', function () {
-        var show = input.type === 'password';
-        input.type = show ? 'text' : 'password';
-        toggle.textContent = show ? 'Hide' : 'Show';
-        toggle.setAttribute('aria-pressed', String(show));
-        toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-        input.focus();
-      });
-    }
-    function submit() {
-      if (input.value === PASS) {
-        sessionStorage.setItem(KEY, '1');
-        unlock();
-      } else {
-        msg.textContent = 'That password is not right. Please try again.';
-        input.value = '';
-        input.focus();
-      }
-    }
-    go.addEventListener('click', submit);
-    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
-    input.focus();
-  }
-
-  function unlock() {
-    lock.classList.remove('hidden');
-    app.className = 'loading';
-    app.textContent = 'Loading your home page…';
-    fetch('home-content.html', { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('load failed'); return r.text(); })
-      .then(function (html) {
-        app.className = '';
-        app.innerHTML = html;
-        window.scrollTo(0, 0);
-        var main = document.getElementById('main');
-        if (main) { main.setAttribute('tabindex', '-1'); main.focus(); }
-      })
-      .catch(function () {
-        app.className = 'gate-wrap';
-        app.innerHTML = '<div class="gate-card"><h1>Could not load</h1><p>The home page content did not load. Please refresh and try again.</p></div>';
-      });
-  }
-
-  document.getElementById('lockBtn').addEventListener('click', function () {
-    sessionStorage.removeItem(KEY);
-    lock.classList.add('hidden');
-    showGate('');
-  });
-
-  if (sessionStorage.getItem(KEY) === '1') unlock();
-  else showGate('');
-})();
-</script>
+<main class="wrap narrow" id="main">
+  <section class="card">
+    <h2 class="section">Moved</h2>
+    <p>The private home page now lives on the Vercel site. Redirecting you there now.</p>
+    <p>If you are not redirected, <a href="https://dharma-circle-private.vercel.app/">open the private site</a>.</p>
+  </section>
+</main>
 </body>
 </html>
