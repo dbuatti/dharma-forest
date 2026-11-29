@@ -167,7 +167,8 @@ p { margin: 0 0 14px; }
 .owner { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; background: var(--teal); color: var(--indigo); padding: 2px 8px; margin-left: 6px; }
 
 /* Guards panel */
-.guard-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.guard-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); transition: background .15s ease; border-radius: var(--radius); }
+.guard-item:hover { background: var(--paper); }
 .guard-item:last-child { border-bottom: 0; }
 .guard-item .ico { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; background: var(--paper); color: var(--indigo); font-size: 1rem; }
 .guard-item b { display: block; color: var(--indigo); font-size: .92rem; }
