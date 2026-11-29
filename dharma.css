@@ -272,6 +272,18 @@ button:focus-visible, .tabbar button:focus-visible { outline-offset: 1px; }
 /* Better touch targets for nav */
 .nav a { min-height: 28px; display: inline-flex; align-items: center; }
 
+/* Small phones: keep the topbar from colliding with the hero headline */
+@media (max-width: 420px) {
+  .topbar { padding: 14px 18px; gap: 6px 12px; flex-wrap: wrap; }
+  .nav { gap: 4px 14px; width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; padding-bottom: 2px; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { font-size: .62rem; min-height: 32px; white-space: nowrap; }
+  .hero-inner { padding: 0 18px; }
+  .wrap { padding: 30px 18px 60px; }
+  .guard-item { gap: 10px; }
+  .gate-wrap { padding-left: 1.1rem; padding-right: 1.1rem; }
+}
+
 /* Research row focus */
 .res:focus-within { background: var(--paper); border-radius: var(--radius); }
 

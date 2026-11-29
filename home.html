@@ -9,18 +9,48 @@
 <title>Dharma Forest, Private Home</title>
 <link rel="stylesheet" href="dharma.css">
 <style>
-  .gate-wrap{max-width:32rem;margin:4rem auto;padding:0 1.25rem;}
-  .gate-card{background:#fff;border-radius:14px;padding:2rem 2rem 2.25rem;box-shadow:0 8px 30px rgba(40,44,66,.1);}
-  .gate-card h1{margin:0 0 .5rem;font-size:1.6rem;color:#2c3047;}
-  .gate-card p{color:#5b5f72;line-height:1.5;}
+  /* Gate */
+  .gate-wrap{max-width:32rem;margin:clamp(2rem,8vh,4rem) auto;padding:0 1.1rem 2rem;}
+  .gate-card{background:#fff;border-radius:14px;padding:clamp(1.4rem,5vw,2rem);box-shadow:0 8px 30px rgba(40,44,66,.1);}
+  .gate-card h1{margin:0 0 .5rem;font-size:clamp(1.4rem,6vw,1.7rem);color:#2c3047;}
+  .gate-card p{color:#5b5f72;line-height:1.55;}
   .gate-row{display:flex;gap:.6rem;margin-top:1.2rem;}
-  .gate-row input{flex:1;min-width:0;padding:.75rem .9rem;border:1px solid #c9cbd6;border-radius:8px;font-size:1rem;}
-  .gate-row button{padding:.75rem 1.1rem;border:0;border-radius:8px;background:#434762;color:#fff;font-size:1rem;cursor:pointer;}
+  .gate-row input{flex:1;min-width:0;padding:.8rem .9rem;border:1px solid #c9cbd6;border-radius:8px;font-size:16px;} /* 16px stops iOS zoom-on-focus */
+  .gate-row button{padding:.8rem 1.15rem;border:0;border-radius:8px;background:#434762;color:#fff;font-size:1rem;cursor:pointer;min-height:46px;}
   .gate-row button:hover{background:#353852;}
   .gate-msg{min-height:1.3rem;margin-top:.8rem;color:#b33a3a;font-size:.9rem;}
+  .loading{text-align:center;padding:3rem 1rem;color:#5b5f72;}
+
+  /* Lock control: bottom bar on phones so it never floats over the last link */
   .gate-lock{position:fixed;right:1rem;bottom:1rem;z-index:50;}
-  .gate-lock button{background:rgba(40,44,66,.78);color:#fff;border:0;border-radius:20px;padding:.45rem .9rem;font-size:.8rem;cursor:pointer;}
-  .loading{text-align:center;padding:3rem;color:#5b5f72;}
+  .gate-lock button{background:rgba(40,44,66,.88);color:#fff;border:0;border-radius:20px;padding:.55rem 1rem;font-size:.85rem;cursor:pointer;min-height:40px;}
+
+  /* Dashboard content, mobile refinements (fragment is injected into #app) */
+  #app .topbar{padding:16px 18px;gap:8px 14px;flex-wrap:wrap;}
+  #app .brand{font-size:.72rem;}
+  #app .nav{gap:6px 14px;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;padding-bottom:2px;scrollbar-width:none;}
+  #app .nav::-webkit-scrollbar{display:none;}
+  #app .nav a{font-size:.64rem;white-space:nowrap;min-height:34px;padding-bottom:2px;}
+  #app .hero-inner{padding:0 18px;}
+  #app .hero h1{font-size:clamp(1.9rem,8vw,2.9rem);}
+  #app .wrap{padding:30px 18px 60px;}
+  #app .lead{font-size:1rem;}
+  #app .grid{gap:14px;}
+  #app .guard-item{gap:10px;padding:12px 0;}
+  #app .guard-item .ico{width:30px;height:30px;flex-basis:30px;font-size:.9rem;}
+  #app .guard-item b{font-size:.9rem;}
+  #app .guard-item span{font-size:.82rem;line-height:1.45;}
+  #app .facts{display:flex;flex-wrap:wrap;gap:8px;}
+  #app .fact{font-size:.82rem;}
+  #app footer{padding:0 18px 32px;}
+
+  @media (max-width:420px){
+    .gate-row{flex-direction:column;}
+    .gate-row button{width:100%;}
+    .gate-lock{left:0;right:0;bottom:0;text-align:center;}
+    .gate-lock button{border-radius:0;width:100%;min-height:44px;}
+    #app .wrap{padding-bottom:88px;} /* room for the bottom lock bar */
+  }
 </style>
 </head>
 <body>
