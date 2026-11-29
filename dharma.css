@@ -274,7 +274,9 @@ button:focus-visible, .tabbar button:focus-visible { outline-offset: 1px; }
 .res:focus-within { background: var(--paper); border-radius: var(--radius); }
 
 /* Form success state */
-.done.show { display: block; }
+.done { transition: opacity .3s ease; opacity: 0; }
+.done.show { display: block; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .done { transition: none; } }
 
 /* Muted meta text, slightly darker for contrast */
 .rmeta { color: #7a7881; }
