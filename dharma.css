@@ -302,8 +302,8 @@ button:focus-visible, .tabbar button:focus-visible { outline-offset: 1px; }
 .done.show { display: block; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .done { transition: none; } }
 
-/* Muted meta text, slightly darker for contrast */
-.rmeta { color: #7a7881; }
+/* Muted meta text, darker for WCAG AA contrast */
+.rmeta { color: #6b6970; }
 
 /* Back to top */
 .back-to-top {
