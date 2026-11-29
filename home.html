@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#434762">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+<title>Dharma Forest, Private Home</title>
+<link rel="stylesheet" href="dharma.css">
+<style>
+  .gate-wrap{max-width:32rem;margin:4rem auto;padding:0 1.25rem;}
+  .gate-card{background:#fff;border-radius:14px;padding:2rem 2rem 2.25rem;box-shadow:0 8px 30px rgba(40,44,66,.1);}
+  .gate-card h1{margin:0 0 .5rem;font-size:1.6rem;color:#2c3047;}
+  .gate-card p{color:#5b5f72;line-height:1.5;}
+  .gate-row{display:flex;gap:.6rem;margin-top:1.2rem;}
+  .gate-row input{flex:1;min-width:0;padding:.75rem .9rem;border:1px solid #c9cbd6;border-radius:8px;font-size:1rem;}
+  .gate-row button{padding:.75rem 1.1rem;border:0;border-radius:8px;background:#434762;color:#fff;font-size:1rem;cursor:pointer;}
+  .gate-row button:hover{background:#353852;}
+  .gate-msg{min-height:1.3rem;margin-top:.8rem;color:#b33a3a;font-size:.9rem;}
+  .gate-lock{position:fixed;right:1rem;bottom:1rem;z-index:50;}
+  .gate-lock button{background:rgba(40,44,66,.78);color:#fff;border:0;border-radius:20px;padding:.45rem .9rem;font-size:.8rem;cursor:pointer;}
+  .loading{text-align:center;padding:3rem;color:#5b5f72;}
+</style>
+</head>
+<body>
+
+<div id="app" class="loading">Loading…</div>
+<div id="lock" class="gate-lock hidden"><button type="button" id="lockBtn">Lock</button></div>
+
+<script>
+(function () {
+  var KEY = 'dharma-forest-home-unlocked';
+  var PASS = 'dharmacircleretreats';
+  var app = document.getElementById('app');
+  var lock = document.getElementById('lock');
+
+  function showGate(msg) {
+    app.className = 'gate-wrap';
+    app.innerHTML =
+      '<div class="gate-card">' +
+        '<h1>Private home</h1>' +
+        '<p>This page is for you. Enter the password to see your start page with the most important links and what each one is for.</p>' +
+        '<div class="gate-row">' +
+          '<input type="password" id="pw" placeholder="Password" autocomplete="current-password" aria-label="Password">' +
+          '<button type="button" id="go">Open</button>' +
+        '</div>' +
+        '<div class="gate-msg" id="msg" role="alert" aria-live="assertive">' + (msg || '') + '</div>' +
+      '</div>';
+    var input = document.getElementById('pw');
+    var go = document.getElementById('go');
+    var msg = document.getElementById('msg');
+    function submit() {
+      if (input.value === PASS) {
+        sessionStorage.setItem(KEY, '1');
+        unlock();
+      } else {
+        msg.textContent = 'That password is not right. Please try again.';
+        input.value = '';
+        input.focus();
+      }
+    }
+    go.addEventListener('click', submit);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+    input.focus();
+  }
+
+  function unlock() {
+    lock.classList.remove('hidden');
+    app.className = 'loading';
+    app.textContent = 'Loading your home page…';
+    fetch('home-content.html', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('load failed'); return r.text(); })
+      .then(function (html) {
+        app.className = '';
+        app.innerHTML = html;
+        window.scrollTo(0, 0);
+      })
+      .catch(function () {
+        app.className = 'gate-wrap';
+        app.innerHTML = '<div class="gate-card"><h1>Could not load</h1><p>The home page content did not load. Please refresh and try again.</p></div>';
+      });
+  }
+
+  document.getElementById('lockBtn').addEventListener('click', function () {
+    sessionStorage.removeItem(KEY);
+    lock.classList.add('hidden');
+    showGate('');
+  });
+
+  if (sessionStorage.getItem(KEY) === '1') unlock();
+  else showGate('');
+})();
+</script>
+</body>
+</html>
