@@ -47,7 +47,7 @@
 
   <div class="callout">When you send this form, your details go to the Dharma Circle retreat inbox. We will only use them to get in touch about retreats and gatherings, and you can ask us to remove them at any time.</div>
 
-  <form id="signup" action="https://formsubmit.co/c9874a03fed24d5c62ffb1f338c5500e" method="POST">
+  <form id="signup" action="https://formsubmit.co/c9874a03fed24d5c62ffb1f338c5500e" method="POST" aria-busy="false">
     <input type="hidden" name="_subject" value="Dharma retreat, sign up">
     <input type="hidden" name="_replyto" value="email">
     <input type="hidden" name="_captcha" value="false">
@@ -104,7 +104,7 @@
       <label class="checkline"><input type="checkbox" name="confirm"><span>I understand I can let you know if my plans change.</span></label>
       <label class="field" style="margin-top:20px"><span>Your question or anything else you would like to say</span><textarea name="message" placeholder="We read every message"></textarea></label>
       <button class="submit" type="submit">Send my details</button>
-      <div class="done" id="done" role="status" aria-live="polite">Thank you, your details are on their way. We will be in touch soon with the next steps.</div>
+      <div class="done" id="done" role="status" aria-live="polite" tabindex="-1">Thank you, your details are on their way. We will be in touch soon with the next steps. <a href="index.html">Back to the research page</a>.</div>
       <div class="form-error hidden" id="form-error" role="alert" aria-live="assertive" style="margin-top:12px;padding:14px 16px;border-left:3px solid #b33a3a;background:#fbe9e9;color:#7a1f1f;font-size:.9rem;"></div>
       <p class="note">We will only use these details for retreats and gatherings. You can ask us to remove them at any time.</p>
     </section>
@@ -154,11 +154,13 @@
       done.classList.add('show');
       form.style.display = 'none';
       window.scrollTo(0, 0);
+      done.focus();
       return;
     }
     submit.disabled = true;
     const originalText = submit.textContent;
-    submit.textContent = 'Sending...';
+    submit.textContent = 'Sending\u2026';
+    form.setAttribute('aria-busy', 'true');
     errorEl.classList.add('hidden');
     errorEl.textContent = '';
     try {
@@ -172,12 +174,16 @@
       if (!res.ok) throw new Error(data.message || 'Request failed');
       done.classList.add('show');
       form.style.display = 'none';
+      form.removeAttribute('aria-busy');
       window.scrollTo(0, 0);
+      done.focus();
     } catch (err) {
-      errorEl.textContent = 'Sorry, something went wrong sending your details. Please try again, or email dharmacircleretreats@gmail.com.';
+      errorEl.innerHTML = 'Sorry, something went wrong sending your details. Please try again, or <a href="mailto:dharmacircleretreats@gmail.com">email us directly</a>.';
       errorEl.classList.remove('hidden');
+      form.removeAttribute('aria-busy');
       submit.disabled = false;
       submit.textContent = originalText;
+      errorEl.focus();
     }
   });
 </script>
