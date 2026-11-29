@@ -124,6 +124,8 @@
         app.className = '';
         app.innerHTML = html;
         window.scrollTo(0, 0);
+        var main = document.getElementById('main');
+        if (main) { main.setAttribute('tabindex', '-1'); main.focus(); }
       })
       .catch(function () {
         app.className = 'gate-wrap';
