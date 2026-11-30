@@ -17,15 +17,9 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="dharma.css">
 <style>
-  .draft { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; font-size: .94rem; line-height: 1.55; }
-  .draft h3 { font-size: .72rem; letter-spacing: .18em; color: var(--indigo); font-weight: 700; margin: 20px 0 6px; }
-  .draft h3:first-child { margin-top: 0; }
-  .draft ul { margin: 0 0 12px; padding-left: 20px; }
-  .draft li { margin-bottom: 6px; }
-  .draft a { color: var(--teal-deep); }
-  .subject { background: var(--paper); padding: 10px 12px; border-left: 3px solid var(--teal-deep); margin-bottom: 16px; }
-  .subject b { color: var(--muted); font-size: .68rem; letter-spacing: .12em; display: block; margin-bottom: 3px; }
-  .pick { border-left: 3px solid var(--teal-deep); }
+  .choice { display:block; padding:20px 22px; border:1.5px solid #b7b4bd; border-radius:var(--radius); margin-bottom:12px; text-decoration:none; color:inherit; }
+  .choice:hover, .choice:focus { border-color:var(--indigo); background:var(--paper); }
+  .choice b { display:block; color:var(--indigo); margin-bottom:5px; }
 </style>
 </head>
 <body>
@@ -50,97 +44,19 @@
 
 <main class="wrap narrow" id="main">
 
-  <p class="lead">Nothing has been sent yet. Version A is mulching and seedlings only. Version B asks people to bring a small tree. Please choose one and Daniele will email the mailing list, then post a short note in the WhatsApp groups.</p>
+  <p class="lead">Nothing has been sent yet. Tap a version to read the full draft. Daniele will email the mailing list once you choose.</p>
 
-  <section class="card pick">
-    <h2 class="section">Version A: mulching and seedlings only</h2>
-    <div class="draft">
-      <div class="subject"><b>Subject</b>Dharma Forest, Sunday 6 December, a gentle day ❤️</div>
-      <p>Hi everyone,</p>
-      <p>Welcome to the Dharma Forest gathering at Sam's farm in Amherst on Sunday 6 December. We'll keep it gentle: mulching what's already there, getting the farm ready for summer and potting seedlings to take home. It's the beginning of something we hope to continue, with a bigger tree planting in late winter when the season is right. Everyone is welcome, so come alone or bring family and friends.</p>
-      <h3>PLEASE SIGN UP</h3>
-      <p>So we know how many to plan for, <a href="https://dbuatti.github.io/dharma-forest/signup.html">please sign up here</a>.</p>
-      <h3>WHEN AND WHERE</h3>
-      <p>Everyone is welcome to arrive on Saturday afternoon and camp. On Sunday we'll start at 9am and finish with a late lunch.</p>
-      <p>The farm is at 85 Baker Rd, Amherst, near the corner of Baker and Collings Rd. Please use the rear gate, the one further away from the house, not the one close to it.</p>
-      <h3>FOOD</h3>
-      <p>We'll finish with a late lunch together. Please bring something to share if you can. We'll coordinate on the day depending on who arrives when, so nothing needs to be organised in advance.</p>
-      <h3>WHAT WE'LL DO</h3>
-      <ul>
-        <li>Mulching what's already there and preparing for summer.</li>
-        <li>Potting tomato and capsicum seedlings to take home.</li>
-        <li>A short meditation and a Dharma yarn.</li>
-      </ul>
-      <h3>WHAT TO BRING</h3>
-      <ul>
-        <li>A pot or two, if you'd like to take home one of Sam's tomato or capsicum seedlings. She has plenty to share.</li>
-        <li>A spade or fork if you have one, for moving mulch.</li>
-        <li>Gloves, a water bottle and sun protection.</li>
-        <li>A bucket if you have a spare. Water access on site is limited and we'll be using buckets. Please bring extra drinking water, as water is precious in the countryside.</li>
-        <li>A yoga mat and meditation cushion if you have them, a warm layer for the morning, and mosquito repellent.</li>
-        <li>Something to share for the late lunch, if you'd like (not mandatory).</li>
-      </ul>
-      <h3>WHAT WE'LL PROVIDE</h3>
-      <ul>
-        <li>Mulch and simple mulching guidance.</li>
-        <li>Tomato and capsicum seedlings from Sam.</li>
-      </ul>
-      <p>If you have any questions or need any support, feel free to reach out.</p>
-      <p>Thank you ❤️</p>
-      <p>And a reminder: <a href="https://dbuatti.github.io/dharma-forest/signup.html">please sign up</a> so we know how many to plan for.</p>
-      <p>Warmly,<br>Dharma Circle Support Team</p>
-    </div>
-  </section>
+  <a class="choice" href="email-mulching.html">
+    <b>Version A: mulching and seedlings only</b>
+    No trees. Mulching, summer preparation and tomato and capsicum seedlings to take home.
+  </a>
 
+  <a class="choice" href="email-trees.html">
+    <b>Version B: with trees</b>
+    Includes a small planting, with people asked to bring a small tree if they can.
+  </a>
 
-  <section class="card">
-    <h2 class="section">Version B: with trees</h2>
-    <div class="draft">
-      <div class="subject"><b>Subject</b>Dharma Forest, Sunday 6 December, a small start ❤️</div>
-      <p>Hi everyone,</p>
-      <p>Welcome to the Dharma Forest gathering at Sam's farm in Amherst on Sunday 6 December. We'll keep it gentle: a little planting, a lot of mulching and getting the farm ready for summer. It's the beginning of something we hope to continue, with a bigger tree planting in late winter when the season is right. Everyone is welcome, so come alone or bring family and friends.</p>
-      <h3>PLEASE SIGN UP</h3>
-      <p>So we know how many to plan for, <a href="https://dbuatti.github.io/dharma-forest/signup.html">please sign up here</a>.</p>
-      <h3>WHEN AND WHERE</h3>
-      <p>Everyone is welcome to arrive on Saturday afternoon and camp. On Sunday we'll start at 9am and finish with a late lunch.</p>
-      <p>The farm is at 85 Baker Rd, Amherst, near the corner of Baker and Collings Rd. Please use the rear gate, the one further away from the house, not the one close to it.</p>
-      <h3>FOOD</h3>
-      <p>We'll finish with a late lunch together. Please bring something to share if you can. We'll coordinate on the day depending on who arrives when, so nothing needs to be organised in advance.</p>
-      <h3>WHAT WE'LL DO</h3>
-      <ul>
-        <li>A small amount of planting.</li>
-        <li>Mulching what's already there and preparing for summer.</li>
-        <li>A short meditation and a Dharma yarn.</li>
-      </ul>
-      <h3>WHAT TO BRING</h3>
-      <ul>
-        <li>A small potted native tree if you can, or tube stock, no need to spend much. If you can't find one, just come; we'll have spares.</li>
-        <li>A pot or two, if you'd like to take home one of Sam's tomato or capsicum seedlings. She has plenty to share.</li>
-        <li>A spade or fork, gloves, a water bottle and sun protection.</li>
-        <li>A bucket if you have a spare. Water access on site is limited and we'll be using buckets. Please bring extra drinking water, as water is precious in the countryside.</li>
-        <li>A yoga mat and meditation cushion if you have them, a warm layer for the morning, and mosquito repellent.</li>
-        <li>Something to share for the late lunch, if you'd like (not mandatory).</li>
-      </ul>
-      <h3>WHAT WE'LL PROVIDE</h3>
-      <ul>
-        <li>Mulch, tree guards and stakes.</li>
-        <li>A simple planting guide and a demonstration on the day.</li>
-      </ul>
-      <h3>WHERE TO GET A TREE</h3>
-      <ul>
-        <li>Locally indigenous tube stock from a native nursery is ideal. Goldfields Revegetation near Bendigo has stock, and ASQ in Maryborough is the closest garden centre.</li>
-        <li>Bunnings is fine as a backup. Look for a small, tough native such as a bottlebrush, tea tree or wattle. Please don't buy a large ornamental tree.</li>
-        <li>Please don't buy potting mix or compost. We backfill with the soil from the hole.</li>
-      </ul>
-      <p>If you'd like to know more about the planting method, <a href="https://dbuatti.github.io/dharma-forest/how-to-plant.html">here's the guide</a>.</p>
-      <p>If you have any questions or need any support, feel free to reach out.</p>
-      <p>Thank you ❤️</p>
-      <p>And a reminder: <a href="https://dbuatti.github.io/dharma-forest/signup.html">please sign up</a> so we know how many to plan for.</p>
-      <p>Warmly,<br>Dharma Circle Support Team</p>
-    </div>
-  </section>
-
-
+  <p class="note">Either version can be changed before anything is sent.</p>
 </main>
 
 <footer>Warmly, Dharma Circle Retreats</footer>
