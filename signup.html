@@ -113,10 +113,10 @@
 
     <section class="card" role="group" aria-labelledby="heading-commitment">
       <h2 class="section" id="heading-commitment">What would you like?</h2>
-      <label class="choice"><input type="radio" name="commitment" value="booking" checked><b>I would like a place</b><small>Please let us know how many places you need below.</small></label>
+      <label class="choice"><input type="radio" name="commitment" value="booking" checked><b>I'm coming</b><small>Please tell us how many people are coming with you below.</small></label>
       <label class="choice"><input type="radio" name="commitment" value="interested"><b>I am interested, keep me posted</b><small>No commitment. We will let you know when the next retreat or gathering is on.</small></label>
       <label class="choice"><input type="radio" name="commitment" value="question"><b>I have a question</b><small>Type it in the space at the bottom and we will get back to you.</small></label>
-      <label class="field" id="places-field" style="margin-top:18px"><span>How many places?</span><select name="places"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+      <label class="field" id="places-field" style="margin-top:18px"><span>How many people?</span><select name="places"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
     </section>
 
     <section class="card" role="group" aria-labelledby="heading-gathering">
@@ -131,14 +131,25 @@
     </section>
 
     <section class="card">
+      <h2 class="section">Getting there and staying, for Sunday 6 December</h2>
+      <div class="row2">
+        <label class="field"><span>Which day are you arriving?</span><select name="arrival_day"><option value="">Please choose</option><option>Saturday 5 December</option><option>Sunday 6 December</option><option>Not sure yet</option></select></label>
+        <label class="field"><span>About what time?</span><input type="text" name="arrival_time" placeholder="For example, 3pm Saturday or 8am Sunday"></label>
+      </div>
+      <label class="field" style="margin-top:18px"><span>Where will you stay?</span><select name="accommodation"><option value="">Please choose</option><option>Camping at the farm</option><option>Hotel or guesthouse nearby</option><option>I'll arrange my own</option><option>I'm coming for the day, no accommodation needed</option><option>Not sure yet</option></select><span class="hint">Camping is simple, with portaloos and a hose for showers.</span></label>
+      <div role="group" aria-labelledby="heading-travel" style="margin-top:22px">
+        <h3 class="section" id="heading-travel">Getting there</h3>
+        <label class="choice"><input type="radio" name="transport" value="offer"><b>I'm driving and can offer lifts</b><small>Tell us where you're coming from and we'll try to match you with someone.</small></label>
+        <label class="choice"><input type="radio" name="transport" value="full"><b>I'm driving, no spare seats</b></label>
+        <label class="choice"><input type="radio" name="transport" value="need"><b>I need a lift</b></label>
+        <label class="choice"><input type="radio" name="transport" value="unsure"><b>Not sure yet</b></label>
+        <label class="field" style="margin-top:14px"><span>Travelling from</span><input type="text" name="from" placeholder="Town or suburb, for carpooling"></label>
+      </div>
+    </section>
+
+    <section class="card">
       <h2 class="section">To look after you</h2>
       <label class="field"><span>Dietary needs</span><input type="text" name="dietary" placeholder="For example, gluten free, vegetarian, allergies"><span class="hint">This helps us plan food. Please include anything we should know.</span></label>
-
-      <label class="checkline" style="margin:18px 0"><input type="checkbox" id="needs-accom" name="needs_accommodation"><span>I need accommodation</span></label>
-
-      <div id="accommodation-fields" class="hidden" style="border-left:2px solid var(--teal-deep);padding-left:18px;margin:6px 0 18px">
-        <label class="field"><span>Accommodation preference</span><select name="accommodation"><option value="">No preference</option><option>Male</option><option>Female</option><option>Shared, happy with either</option><option>I will arrange my own</option></select></label>
-      </div>
 
       <label class="field"><span>Anything you need to feel comfortable coming?</span><textarea name="needs" placeholder="Accessibility, practical needs, or anything else you would like us to know" autocapitalize="sentences"></textarea></label>
       <label class="field"><span>Have you been to a Sangha retreat before?</span><select name="before"><option value="">Please choose</option><option>Yes</option><option>No, this would be my first</option><option>Not sure</option></select><span class="hint">This helps us keep our list current.</span></label>
@@ -171,17 +182,6 @@
   }
   commitmentRadios.forEach(r => r.addEventListener('change', syncPlaces));
   syncPlaces();
-
-  const needsAccom = document.getElementById('needs-accom');
-  const accomFields = document.getElementById('accommodation-fields');
-  const accomSelect = accomFields.querySelector('select');
-  function syncAccommodation() {
-    accomFields.classList.toggle('hidden', !needsAccom.checked);
-    accomSelect.disabled = !needsAccom.checked;
-    if (!needsAccom.checked) accomSelect.value = '';
-  }
-  needsAccom.addEventListener('change', syncAccommodation);
-  syncAccommodation();
 
   const form = document.getElementById('signup');
   const done = document.getElementById('done');
