@@ -43,29 +43,26 @@
   <div class="hero-inner">
     <p class="eyebrow">Dharma Forest, draft for review</p>
     <h1>Draft email for Sam</h1>
-    <p class="mantra">For Sunday 6 December — ready for your approval.</p>
+    <p class="mantra">For Sunday 6 December, ready for your approval.</p>
   </div>
 </header>
 
 <main class="wrap narrow" id="main">
 
-  <p class="lead">This is the draft email Daniele would like to send to the group. Nothing has been sent yet. Please read it and let him know if you'd like anything changed, and whether you'd rather send it to your own list.</p>
-
-  <div class="callout">If you're happy with it, reply and say so. If you'd prefer to send it yourself, copy the text below with the button.</div>
-
-  <p><button class="submit" id="copy" type="button" style="cursor:pointer">Copy email text</button> <span class="note" id="copied" role="status" aria-live="polite"></span></p>
-
   <section class="card">
     <div class="draft" id="draft">
-      <div class="subject"><b>Subject</b>Dharma Forest, Sunday 6 December — a small start ❤️</div>
+      <div class="subject"><b>Subject</b>Dharma Forest, Sunday 6 December, a small start ❤️</div>
 
       <p>Hi everyone,</p>
 
-      <p>Welcome to the Dharma Forest gathering at Sam's farm in Amherst on Sunday 6 December. We'll keep it gentle: a little planting, a lot of mulching and getting the farm ready for summer. It's the beginning of something we hope to continue, with a bigger tree planting in late winter when the season is right. Everyone is welcome — come alone or bring family and friends.</p>
+      <p>Welcome to the Dharma Forest gathering at Sam's farm in Amherst on Sunday 6 December. We'll keep it gentle: a little planting, a lot of mulching and getting the farm ready for summer. It's the beginning of something we hope to continue, with a bigger tree planting in late winter when the season is right. Everyone is welcome, so come alone or bring family and friends.</p>
+
+      <h3>PLEASE SIGN UP</h3>
+      <p>So we know how many to plan for, <a href="https://dbuatti.github.io/dharma-forest/signup.html">please sign up here</a>.</p>
 
       <h3>WHEN AND WHERE</h3>
       <p>Everyone is welcome to arrive on Saturday afternoon and camp. On Sunday we'll start at 9am and finish with a late lunch.</p>
-      <p>The farm is at 85 Baker Rd, Amherst, near the corner of Baker and Collings Rd. Please use the rear gate — the one further away from the house, not the one close to it.</p>
+      <p>The farm is at 85 Baker Rd, Amherst, near the corner of Baker and Collings Rd. Please use the rear gate, the one further away from the house, not the one close to it.</p>
 
       <h3>FOOD</h3>
       <p>We'll finish with a late lunch together. Please bring something to share if you can. We'll coordinate on the day depending on who arrives when, so nothing needs to be organised in advance.</p>
@@ -79,10 +76,10 @@
 
       <h3>WHAT TO BRING</h3>
       <ul>
-        <li>A small potted native tree if you can, or tube stock — no need to spend much. If you can't find one, just come; we'll have spares.</li>
+        <li>A small potted native tree if you can, or tube stock, no need to spend much. If you can't find one, just come; we'll have spares.</li>
         <li>A pot or two, if you'd like to take home one of Sam's tomato or capsicum seedlings. She has plenty to share.</li>
         <li>A spade or fork, gloves, a water bottle and sun protection.</li>
-        <li>A bucket if you have a spare. Water access on site is limited and we'll be using buckets. Please bring extra drinking water — water is precious in the countryside.</li>
+        <li>A bucket if you have a spare. Water access on site is limited and we'll be using buckets. Please bring extra drinking water, as water is precious in the countryside.</li>
         <li>A yoga mat and meditation cushion if you have them, a warm layer for the morning, and mosquito repellent.</li>
         <li>Something to share for the late lunch, if you'd like (not mandatory).</li>
       </ul>
@@ -96,16 +93,15 @@
       <h3>WHERE TO GET A TREE</h3>
       <ul>
         <li>Locally indigenous tube stock from a native nursery is ideal. Goldfields Revegetation near Bendigo has stock, and ASQ in Maryborough is the closest garden centre.</li>
-        <li>Bunnings is fine as a backup — look for a small, tough native such as a bottlebrush, tea tree or wattle. Please don't buy a large ornamental tree.</li>
+        <li>Bunnings is fine as a backup. Look for a small, tough native such as a bottlebrush, tea tree or wattle. Please don't buy a large ornamental tree.</li>
         <li>Please don't buy potting mix or compost. We backfill with the soil from the hole.</li>
       </ul>
 
-      <h3>PLEASE SIGN UP</h3>
-      <p>So we know how many to plan for, please sign up here:<br><a href="https://dbuatti.github.io/dharma-forest/signup.html">https://dbuatti.github.io/dharma-forest/signup.html</a></p>
-      <p>If you'd like to know more about the planting method, here's the guide:<br><a href="https://dbuatti.github.io/dharma-forest/how-to-plant.html">https://dbuatti.github.io/dharma-forest/how-to-plant.html</a></p>
+      <p>If you'd like to know more about the planting method, <a href="https://dbuatti.github.io/dharma-forest/how-to-plant.html">here's the guide</a>.</p>
 
       <p>If you have any questions or need any support, feel free to reach out.</p>
       <p>Thank you ❤️</p>
+      <p>And a reminder: <a href="https://dbuatti.github.io/dharma-forest/signup.html">please sign up</a> so we know how many to plan for.</p>
       <p>Warmly,<br>Dharma Circle Support Team</p>
     </div>
   </section>
@@ -114,21 +110,5 @@
 </main>
 
 <footer>Warmly, Dharma Circle Retreats</footer>
-<script>
-(function () {
-  var btn = document.getElementById('copy');
-  var status = document.getElementById('copied');
-  btn.addEventListener('click', function () {
-    var text = document.getElementById('draft').innerText;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        status.textContent = 'Copied ✓';
-      }).catch(function () { status.textContent = 'Select the text and copy it manually.'; });
-    } else {
-      status.textContent = 'Select the text and copy it manually.';
-    }
-  });
-})();
-</script>
 </body>
 </html>
