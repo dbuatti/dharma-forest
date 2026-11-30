@@ -91,14 +91,8 @@
 
   <div class="callout">When you send this form, your details go to the Dharma Circle retreat inbox. We will only use them to get in touch about retreats and gatherings, and you can ask us to remove them at any time.</div>
 
-  <form id="signup" action="https://formsubmit.co/c9874a03fed24d5c62ffb1f338c5500e" method="POST" aria-busy="false">
-    <input type="hidden" name="_subject" value="Dharma retreat, sign up">
-    <input type="hidden" name="_replyto" value="email">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_template" value="box">
-    <input type="hidden" name="_next" value="https://dbuatti.github.io/dharma-forest/signup.html#sent">
-    <input type="hidden" name="_autoresponse" value="Thank you for signing up for Dharma Circle Retreats. We have received your details and will be in touch soon with the next steps. Warmly, Dharma Circle Retreats">
-    <!-- Honeypot: must stay empty. Bots that fill it are dropped by FormSubmit. -->
+  <form id="signup" action="https://dharma-circle-private.vercel.app/api/signups" method="POST" aria-busy="false">
+    <!-- Honeypot: must stay empty. -->
     <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
 
     <section class="card">
@@ -216,11 +210,15 @@
     const submit = form.querySelector('button.submit');
     const honey = form.querySelector('input[name="_honey"]');
     if (honey && honey.value) {
-      // Bot: silently pretend success.
       done.classList.add('show');
       form.style.display = 'none';
       window.scrollTo(0, 0);
       done.focus();
+      return;
+    }
+    // Validate
+    if (!form.checkValidity()) {
+      form.reportValidity();
       return;
     }
     submit.disabled = true;
@@ -230,17 +228,36 @@
     errorEl.classList.add('hidden');
     errorEl.textContent = '';
     try {
-      const formData = new FormData(form);
-      // Responses go to the retreat inbox via FormSubmit. The admin viewer is
-      // being reworked separately; the form must never hold a database key.
-      const ajaxUrl = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
-      const res = await fetch(ajaxUrl, {
+      const fd = new FormData(form);
+      const eventValues = fd.getAll('event');
+      const payload = {
+        name: fd.get('name') || '',
+        email: fd.get('email') || '',
+        phone: fd.get('phone') || '',
+        commitment: fd.get('commitment') || '',
+        places: fd.get('places') || '1',
+        event: eventValues,
+        which: fd.get('which') || '',
+        arrival_day: fd.get('arrival_day') || '',
+        arrival_time: fd.get('arrival_time') || '',
+        accommodation: fd.get('accommodation') || '',
+        transport: fd.get('transport') || '',
+        from: fd.get('from') || '',
+        dietary: fd.get('dietary') || '',
+        needs: fd.get('needs') || '',
+        before: fd.get('before') || '',
+        consent: form.querySelector('input[name="consent"]')?.checked || false,
+        confirm: form.querySelector('input[name="confirm"]')?.checked || false,
+        message: fd.get('message') || '',
+        _honey: fd.get('_honey') || '',
+      };
+      const res = await fetch(form.action, {
         method: 'POST',
-        body: formData,
-        headers: { 'Accept': 'application/json' }
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.message || 'Request failed');
+      if (!res.ok) throw new Error(data.error || 'Request failed');
       done.classList.add('show');
       form.style.display = 'none';
       form.removeAttribute('aria-busy');
