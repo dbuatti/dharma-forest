@@ -27,8 +27,7 @@
   "@type": "Event",
   "name": "Dharma Forest planting day",
   "description": "Community tree-planting gathering with meditation and a Dharma yarn, hosted by Samantha Coker-Godson.",
-  "startDate": "2026-12-06T10:00:00+11:00",
-  "endDate": "2026-12-06T17:00:00+11:00",
+  "startDate": "2026-12-06T09:00:00+11:00",
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "location": {
@@ -108,7 +107,7 @@
         <label class="field"><span>Your name</span><input type="text" name="name" placeholder="First and last name" required minlength="2" autocomplete="name" autocapitalize="words" inputmode="text" aria-describedby="err-name"><span class="field-error" id="err-name" aria-live="polite"></span></label>
         <label class="field"><span>Email</span><input type="email" name="email" placeholder="you@example.com" required autocomplete="email" inputmode="email" aria-describedby="err-email"><span class="field-error" id="err-email" aria-live="polite"></span></label>
       </div>
-      <label class="field"><span>Phone</span><input type="tel" name="phone" placeholder="04..." inputmode="tel" autocomplete="tel" pattern="(\+61\s?[0-9]{9}|04[0-9]{8})" title="Australian mobile, 04... or +61..." aria-describedby="err-phone"><span class="field-error" id="err-phone" aria-live="polite"></span><span class="hint">Optional, only if you are happy for us to call or text.</span></label>
+      <label class="field"><span>Phone</span><input type="tel" name="phone" placeholder="04..." inputmode="tel" autocomplete="tel" pattern="(\+61\s?(?:[0-9]\s?){9}|04[0-9]{8})" title="Australian mobile, 04... or +61..." aria-describedby="err-phone"><span class="field-error" id="err-phone" aria-live="polite"></span><span class="hint">Optional, only if you are happy for us to call or text.</span></label>
     </section>
 
     <section class="card" role="group" aria-labelledby="heading-commitment">
@@ -191,7 +190,7 @@
   nameInput.addEventListener('input', () => nameInput.setCustomValidity(nameInput.value.trim().length >= 2 ? '' : 'Please enter your first and last name.'));
   phoneInput.addEventListener('input', () => {
     const v = phoneInput.value.trim();
-    phoneInput.setCustomValidity(v === '' || /^(?:\+61\s?[0-9]{9}|04[0-9]{8})$/.test(v) ? '' : 'Please enter a valid Australian mobile, 04... or +61...');
+    phoneInput.setCustomValidity(v === '' || /^(?:\+61\s?(?:[0-9]\s?){9}|04[0-9]{8})$/.test(v) ? '' : 'Please enter a valid Australian mobile, 04... or +61...');
   });
 
   // Inline validation messages (additive, does not override the forms agent logic)
