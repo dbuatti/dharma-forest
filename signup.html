@@ -91,6 +91,15 @@
 
   <div class="callout">When you send this form, your details go to the Dharma Circle retreat inbox. We will only use them to get in touch about retreats and gatherings, and you can ask us to remove them at any time.</div>
 
+  <div class="form-progress" aria-label="Form progress">
+    <div class="step done" title="1. Your details"></div>
+    <div class="step done" title="2. What would you like?"></div>
+    <div class="step done" title="3. Which gathering?"></div>
+    <div class="step done" title="4. Getting there"></div>
+    <div class="step done" title="5. To look after you"></div>
+    <div class="step current" title="6. Keeping in touch"></div>
+  </div>
+
   <form id="signup" action="https://dharma-circle-private.vercel.app/api/signups" method="POST" aria-busy="false">
     <!-- Honeypot: must stay empty. -->
     <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">

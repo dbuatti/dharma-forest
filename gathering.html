@@ -122,5 +122,17 @@
 </main>
 
 <footer>Warmly, Dharma Circle Retreats</footer>
+
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+<script>
+  (function () {
+    var btn = document.getElementById('backToTop');
+    if (!btn) return;
+    function update() { btn.classList.toggle('show', window.scrollY > 400); }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+    btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  })();
+</script>
 </body>
 </html>

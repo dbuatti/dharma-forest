@@ -306,6 +306,114 @@ button:focus-visible, .tabbar button:focus-visible { outline-offset: 1px; }
 /* Muted meta text, darker for WCAG AA contrast */
 .rmeta { color: #6b6970; }
 
+/* Breadcrumbs */
+.breadcrumb {
+  font-size: .68rem;
+  letter-spacing: .12em;
+  color: var(--muted);
+  margin: 0 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.breadcrumb a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.breadcrumb a:hover {
+  color: var(--indigo);
+  border-bottom-color: var(--indigo);
+}
+.breadcrumb span {
+  color: #b2adb7;
+}
+
+/* Card hover */
+.card {
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.card:hover {
+  border-color: var(--indigo-soft);
+  box-shadow: 0 4px 12px rgba(0,0,0,.04);
+}
+
+/* Form progress indicator */
+.form-progress {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 20px;
+}
+.step {
+  flex: 1;
+  height: 6px;
+  background: var(--line);
+  border-radius: 3px;
+  position: relative;
+}
+.step.done { background: var(--teal-deep); }
+.step.current { background: var(--indigo); }
+.step.done::after, .step.current::after {
+  content: "";
+  position: absolute;
+  top: -6px; left: 50%;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translateX(-50%);
+  border: 2px solid;
+}
+.step.done::after { border-color: var(--teal-deep); }
+.step.current::after { border-color: var(--indigo); }
+
+/* Table sorting */
+table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+table th.sortable::after {
+  content: " ↕";
+  font-size: .6rem;
+  opacity: .4;
+}
+table th.sortable.sorted::after {
+  content: " ▲";
+  opacity: 1;
+}
+table th.sortable.sorted.desc::after {
+  content: " ▼";
+}
+.density-toggle {
+  display: inline-flex;
+  gap: 6px;
+  font-size: .7rem;
+  margin: 0 0 10px;
+  align-items: center;
+}
+.density-toggle label {
+  font-size: .68rem;
+  color: var(--muted);
+  margin: 0;
+  margin-right: 6px;
+}
+.density-toggle button {
+  font: inherit;
+  font-size: .68rem;
+  letter-spacing: .08em;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: var(--radius);
+  color: var(--muted);
+  cursor: pointer;
+}
+.density-toggle button.active {
+  background: var(--indigo);
+  color: #fff;
+  border-color: var(--indigo);
+}
+
 /* Back to top */
 .back-to-top {
   position: fixed; right: 16px; bottom: 16px; z-index: 60;
