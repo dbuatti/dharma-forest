@@ -146,7 +146,10 @@
         <label class="choice"><input type="radio" name="transport" value="need"><b>I need a lift</b></label>
         <label class="choice"><input type="radio" name="transport" value="unsure"><b>Not sure yet</b></label>
         <label class="field" style="margin-top:14px"><span>Travelling from</span><input type="text" name="from" placeholder="Town or suburb, for carpooling"></label>
+      <label class="field" id="spare-seats-field" style="margin-top:14px"><span>Spare seats you can offer</span><select name="spare_seats"><option value="">Please choose</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span class="hint">Only if you are offering lifts.</span></label>
       </div>
+      <label class="field" style="margin-top:18px"><span>If camping, which nights?</span><select name="camping_nights"><option value="">Please choose</option><option>Saturday 5 December only</option><option>Sunday 6 December only</option><option>Both nights</option><option>Not camping</option></select></label>
+      <label class="field" style="margin-top:14px"><span>Emergency contact (name and phone)</span><input type="text" name="emergency_contact" placeholder="Someone we can reach on the day"></label>
     </section>
 
     <section class="card">
@@ -155,6 +158,19 @@
 
       <label class="field"><span>Anything you need to feel comfortable coming?</span><textarea name="needs" placeholder="Accessibility, practical needs, or anything else you would like us to know" autocapitalize="sentences"></textarea></label>
       <label class="field"><span>Have you been to a Sangha retreat before?</span><select name="before"><option value="">Please choose</option><option>Yes</option><option>No, this would be my first</option><option>Not sure</option></select><span class="hint">This helps us keep our list current.</span></label>
+    </section>
+
+    <section class="card">
+      <h2 class="section">For the day</h2>
+      <label class="field"><span>Additional guests (names, ages, dietary)</span><textarea name="guests" placeholder="If you are bringing family or friends, list them here" autocapitalize="sentences"></textarea><span class="hint">Optional. Helps us plan food and space for more than one place.</span></label>
+      <div role="group" aria-labelledby="heading-tree" style="margin-top:18px">
+        <h3 class="section" id="heading-tree">Are you bringing a tree?</h3>
+        <label class="choice"><input type="radio" name="bringing_tree" value="yes"><b>Yes, I'll bring one</b><small>Any size is welcome.</small></label>
+        <label class="choice"><input type="radio" name="bringing_tree" value="maybe"><b>Maybe</b></label>
+        <label class="choice"><input type="radio" name="bringing_tree" value="no"><b>No, just coming</b></label>
+      </div>
+      <label class="field" style="margin-top:14px"><span>Tree details (optional)</span><input type="text" name="tree_details" placeholder="Species or size, if known"></label>
+      <label class="field" style="margin-top:14px"><span>What can you bring or help with?</span><input type="text" name="can_bring" placeholder="For example, spade, fork, bucket, gloves"></label>
     </section>
 
     <section class="card">
@@ -184,6 +200,21 @@
   }
   commitmentRadios.forEach(r => r.addEventListener('change', syncPlaces));
   syncPlaces();
+
+  // Show spare-seats field only when offering lifts.
+  const transportRadios = document.querySelectorAll('input[name="transport"]');
+  const spareSeatsField = document.getElementById('spare-seats-field');
+  function syncSpareSeats() {
+    if (!spareSeatsField) return;
+    const checked = document.querySelector('input[name="transport"]:checked');
+    const show = checked && checked.value === 'offer';
+    spareSeatsField.classList.toggle('hidden', !show);
+    const sel = spareSeatsField.querySelector('select');
+    if (sel) sel.disabled = !show;
+    if (!show && sel) sel.value = '';
+  }
+  transportRadios.forEach(r => r.addEventListener('change', syncSpareSeats));
+  syncSpareSeats();
 
   const form = document.getElementById('signup');
   const done = document.getElementById('done');
@@ -252,6 +283,13 @@
         accommodation: fd.get('accommodation') || '',
         transport: fd.get('transport') || '',
         from: fd.get('from') || '',
+        spare_seats: fd.get('spare_seats') || '',
+        camping_nights: fd.get('camping_nights') || '',
+        emergency_contact: fd.get('emergency_contact') || '',
+        guests: fd.get('guests') || '',
+        bringing_tree: fd.get('bringing_tree') || '',
+        tree_details: fd.get('tree_details') || '',
+        can_bring: fd.get('can_bring') || '',
         dietary: fd.get('dietary') || '',
         needs: fd.get('needs') || '',
         before: fd.get('before') || '',
