@@ -22,14 +22,13 @@
 
 <header class="hero" style="min-height:300px;padding-bottom:40px">
   <div class="topbar">
-    <a class="brand" href="signup.html">Dharma Circle</a>
-    <nav class="nav">
-      <a href="signup.html">Sign up</a>
-      <a href="trees.html">Our trees</a>
+    <a class="brand" href="index.html">Dharma Circle</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">The gathering</a>
       <a href="day.html">The day</a>
-      <a href="shopping.html">Shopping list</a>
+      <a href="trees.html">Our trees</a>
       <a class="active" href="how-to-plant.html" aria-current="page">How to plant</a>
-      <a href="gathering.html">The gathering</a>
+      <a href="signup.html">Sign up</a>
     </nav>
   </div>
   <div class="hero-inner">
@@ -108,20 +107,7 @@
 
 <footer>Warmly, Dharma Circle Retreats</footer>
 
-<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
-<script>
-  (function () {
-    var btn = document.createElement('button');
-    btn.className = 'back-to-top';
-    btn.type = 'button';
-    btn.setAttribute('aria-label', 'Back to top');
-    btn.textContent = '↑';
-    document.body.appendChild(btn);
-    function update() { btn.classList.toggle('show', window.scrollY > 400); }
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-    btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  })();
-</script>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">&#8593;</button>
+<script src="site.js" defer></script>
 </body>
 </html>

@@ -1,7 +1,6 @@
 # Sign-up form template
 
-`form-template.html` is the canonical copy of the public sign-up form. Use it
-to create a form for a new retreat without rebuilding the form each time.
+`form-template.html` is a starter copy of the public sign-up form (FormSubmit variant, see step 3). It is marked `noindex` and should not be linked publicly. Use it to create a form for a new retreat without rebuilding the form each time.
 
 ## How to create a new retreat form
 
@@ -12,8 +11,14 @@ to create a form for a new retreat without rebuilding the form each time.
    - the `dl class="details"` block
    - the "Which gathering?" checkboxes: set the `value` of the relevant
      `input[name="event"]` to the new retreat name and update its label.
-3. Keep the FormSubmit action and alias exactly as they are. All forms deliver
-   to the same retreat inbox. Do not add any Supabase key to the page.
+3. Decide the backend first, then keep it consistent. The live `signup.html`
+   now posts to the private site's sign-ups API
+   (`https://dharma-circle-private.vercel.app/api/signups`), so responses also
+   appear in the admin viewer. This template still posts to FormSubmit only
+   (same retreat inbox, no admin-viewer row, and a shorter field set). If you
+   copy this template, either port the API payload from `signup.html` or keep
+   FormSubmit deliberately and note the trade-off. Do not add any Supabase key
+   to the page.
 4. Keep the hidden `_subject` value distinctive so replies are easy to sort in
    the inbox, e.g. `Retreat, 23 Jan 2027, Amherst`.
 5. Push the public repo. Update the retreat's link in the private site and add

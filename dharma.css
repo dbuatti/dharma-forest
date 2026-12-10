@@ -280,7 +280,10 @@ button.submit {
 button.submit:hover { background: var(--indigo-soft); }
 button.submit:active { transform: scale(.985); }
 button.submit:disabled { cursor: progress; opacity: .75; }
-.done { display: none; background: var(--paper); border-left: 3px solid var(--teal-deep); padding: 18px 20px; color: var(--indigo); border-radius: 0 var(--radius) var(--radius) 0; }
+.done { display: none; background: var(--paper); border-left: 3px solid var(--teal-deep); padding: 18px 20px; margin-top: 16px; color: var(--indigo); border-radius: 0 var(--radius) var(--radius) 0; }
+.done.show { display: block; }
+.field-error { display: block; font-size: .82rem; color: #a33b3b; margin-top: 5px; font-weight: 400; }
+.field-error:empty { display: none; }
 .note { font-size: .82rem; color: var(--muted); margin-top: 12px; }
 
 /* ---------- Footer ---------- */
@@ -427,9 +430,6 @@ button:focus-visible, .tabbar button:focus-visible { outline-offset: 1px; }
 .breadcrumb a:hover { color: var(--indigo); border-bottom-color: var(--indigo); }
 .breadcrumb span { color: #b2adb7; }
 
-/* ---------- Card hover ---------- */
-.card { transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
-.card:hover { border-color: var(--indigo-soft); box-shadow: 0 8px 24px rgba(0,0,0,.05); transform: translateY(-1px); }
 
 /* ---------- Print ---------- */
 @media print {
@@ -445,3 +445,12 @@ button:focus-visible, .tabbar button:focus-visible { outline-offset: 1px; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .75em; color: var(--muted); }
   footer { display: none; }
 }
+
+/* ---------- Gathering page ---------- */
+.gathering-copy { font-size: 1.08rem; line-height: 1.65; }
+  .gathering-copy h2 { font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; color: var(--indigo); font-weight: 700; margin: 30px 0 10px; }
+  .gathering-copy h2:first-child { margin-top: 0; }
+  .gathering-copy ul { margin: 0 0 16px; padding-left: 22px; }
+  .gathering-copy li { margin-bottom: 10px; }
+  .gathering-copy a { color: var(--teal-deep); }
+  @media (max-width: 640px) { .gathering-copy { font-size: 1.04rem; } }

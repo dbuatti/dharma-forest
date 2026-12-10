@@ -27,7 +27,8 @@
   "@type": "Event",
   "name": "Dharma Forest planting day",
   "description": "Gentle community gathering with mulching, summer preparation, seedlings to take home, meditation and a Dharma yarn, hosted by Samantha Coker-Godson. Optional small tree planting.",
-  "startDate": "2026-12-06T09:00:00+11:00",
+  "startDate": "2026-12-06T07:30:00+11:00",
+  "endDate": "2026-12-06T14:00:00+11:00",
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "location": {
@@ -56,14 +57,13 @@
 
 <header class="hero">
   <div class="topbar">
-    <a class="brand" href="https://www.dharmacircle.com.au/" target="_blank" rel="noopener noreferrer">Dharma Circle</a>
-    <nav class="nav">
-      <a class="active" href="signup.html" aria-current="page">Sign up</a>
-      <a href="trees.html">Our trees</a>
+    <a class="brand" href="index.html">Dharma Circle</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">The gathering</a>
       <a href="day.html">The day</a>
-      <a href="shopping.html">Shopping list</a>
+      <a href="trees.html">Our trees</a>
       <a href="how-to-plant.html">How to plant</a>
-      <a href="gathering.html">The gathering</a>
+      <a class="active" href="signup.html" aria-current="page">Sign up</a>
     </nav>
   </div>
   <div class="hero-inner">
@@ -85,7 +85,7 @@
     </dl>
     <p>Dharma Circle Retreats have emerged from, and are continuously inspired by, the journey of discovering what it is to be human. Shaped by yogic and Buddhist teachings, these gatherings offer space to unwind and drop into the intimacy of deep inquiry.</p>
     <p>Our next gathering is a gentle day at the Dharma Forest: mulching and preparing the farm for summer, potting tomato and capsicum seedlings to take home, with meditation and a Dharma yarn. A few trees may go in if we can, but it’s not the focus; the bigger planting comes in late winter. It is simple, welcoming and unhurried. You are welcome to come alone or bring family and friends.</p>
-    <p class="note">We’ll start at 9am on Sunday and finish with a late lunch. No need to bring pots or water; please bring a sun hat and sunscreen. If you can bring a spade or fork and gloves, that helps, but nothing is required.</p>
+    <p class="note">Coffee is from 7:30am on Sunday, gardening 8:00–10:30am, Dharma 11:00am–1:00pm, then lunch, finishing early afternoon. No need to bring pots or water; please bring a sun hat and sunscreen. If you can bring a spade or fork and gloves, that helps, but nothing is required.</p>
     <p class="note">If you would like to help on the day, or you have a question before you decide, let us know below.</p>
   </section>
 
@@ -320,16 +320,7 @@
     }
   });
 </script>
-<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
-<script>
-  (function () {
-    var btn = document.getElementById('backToTop');
-    if (!btn) return;
-    function update() { btn.classList.toggle('show', window.scrollY > 400); }
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-    btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  })();
-</script>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">&#8593;</button>
+<script src="site.js" defer></script>
 </body>
 </html>

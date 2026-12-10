@@ -22,14 +22,13 @@
 
 <header class="hero" style="min-height:300px;padding-bottom:40px">
   <div class="topbar">
-    <a class="brand" href="signup.html">Dharma Circle</a>
-    <nav class="nav">
-      <a href="signup.html">Sign up</a>
-      <a href="trees.html">Our trees</a>
+    <a class="brand" href="index.html">Dharma Circle</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">The gathering</a>
       <a class="active" href="day.html" aria-current="page">The day</a>
-      <a href="shopping.html">Shopping list</a>
+      <a href="trees.html">Our trees</a>
       <a href="how-to-plant.html">How to plant</a>
-      <a href="gathering.html">The gathering</a>
+      <a href="signup.html">Sign up</a>
     </nav>
   </div>
   <div class="hero-inner">
@@ -62,7 +61,7 @@
     <h2 class="section">How the day unfolds</h2>
     <ol class="timeline">
       <li><span class="t">1</span><b>Saturday afternoon, arrival</b><span>Everyone is welcome to arrive and camp on Saturday. Camping is simple, with portaloos and a hose for showers.</span></li>
-      <li><span class="t">2</span><b>Early Sunday morning, welcome and meditation</b><span>We gather, greet one another, settle into the body and heart, and set our intention.</span></li>
+      <li><span class="t">2</span><b>Sunday 7:30am coffee, then gardening</b><span>Coffee from 7:30am, gardening 8:00–10:30am. Dharma comes later in the morning, 11:00am–1:00pm.</span></li>
       <li><span class="t">3</span><b>A short planting introduction</b><span>A demonstration of the planting method and a simple checklist, then a small amount of planting.</span></li>
       <li><span class="t">4</span><b>Mulching and summer preparation</b><span>Mulching what's already there, keeping mulch clear of stems, and getting the farm ready for the heat.</span></li>
       <li><span class="t">5</span><b>Seedlings to take home</b><span>Sam has plenty of tomato and capsicum seedlings and plenty of pots, so no need to bring any.</span></li>
@@ -79,8 +78,8 @@
       <div class="rowline"><span class="tick">✓</span><span><b>A spade or fork</b>, if you have one. At least one fork is useful for loosening clay.</span></div>
       <div class="rowline"><span class="tick">✓</span><span><b>Gloves</b>, comfortable shoes, a water bottle and sun protection.</span></div>
       <div class="rowline"><span class="tick">✓</span><span><b>A jumper or layer</b>. December can be hot, but the day starts early.</span></div>
-      <div class="rowline"><span class="tick">✓</span><span><b>A yoga mat and meditation cushion</b> if you have them, and something to share for afternoon tea if you'd like.</span></div>
-      <div class="rowline"><span class="tick">✓</span><span><b>Extra drinking water</b>. Water is precious in the countryside.</span></div>
+      <div class="rowline"><span class="tick">✓</span><span><b>A yoga mat and meditation cushion</b> if you have them, and something to share for lunch if you'd like.</span></div>
+      <div class="rowline"><span class="tick">✓</span><span><b>A water bottle you can refill</b>. Water is on site, so there's no need to bring drinking water.</span></div>
       <div class="rowline"><span class="cross">✕</span><span><b>No need to buy mulch, guards or potting mix</b>. We'll have mulch and guards, and potting mix isn't needed for native trees.</span></div>
     </div>
   </section>
@@ -116,7 +115,7 @@
     <p>The trees need deep watering through their first summer, then less in the second year. Sam and the group will share a simple watering and weeding roster. We'll also note who planted what, so we can check in on each tree.</p>
 
     <h3>Can I come even if I'm not staying for the whole day?</h3>
-    <p>Come for what you can. We start at 9am and finish with a late lunch and Dharma yarn. Let us know in the sign-up form if you'll arrive late or leave early.</p>
+    <p>Come for what you can. Coffee is from 7:30am on Sunday, gardening runs 8:00–10:30am and Dharma 11:00am–1:00pm, finishing with lunch. Let us know in the sign-up form if you'll arrive late or leave early.</p>
 
     <h3>Is there a cost?</h3>
     <p>No. Bring a tree if you can, but it isn't required. Mulch, guards, stakes and water are supplied by the group.</p>
@@ -136,20 +135,7 @@
 
 <footer>Warmly, Dharma Circle Retreats</footer>
 
-<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
-<script>
-  (function () {
-    var btn = document.createElement('button');
-    btn.className = 'back-to-top';
-    btn.type = 'button';
-    btn.setAttribute('aria-label', 'Back to top');
-    btn.textContent = '↑';
-    document.body.appendChild(btn);
-    function update() { btn.classList.toggle('show', window.scrollY > 400); }
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-    btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  })();
-</script>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">&#8593;</button>
+<script src="site.js" defer></script>
 </body>
 </html>

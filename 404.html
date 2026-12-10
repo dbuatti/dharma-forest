@@ -15,11 +15,12 @@
 <link rel="stylesheet" href="dharma.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="hero" style="min-height:200px;padding-bottom:32px">
   <div class="topbar">
-    <a class="brand" href="https://www.dharmacircle.com.au/" target="_blank" rel="noopener noreferrer">Dharma Circle</a>
-    <nav class="nav">
-      <a href="gathering.html">The gathering</a>
+    <a class="brand" href="index.html">Dharma Circle</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">The gathering</a>
       <a href="signup.html">Sign up</a>
     </nav>
   </div>
@@ -33,20 +34,11 @@
   <section class="card">
     <h2 class="section">Not here</h2>
     <p>That page isn't here. You can head to the gathering page instead.</p>
-    <p><a class="submit" href="gathering.html" style="display:inline-block;text-decoration:none">Go to the gathering</a></p>
+    <p><a class="submit" href="index.html" style="display:inline-block;text-decoration:none">Go to the gathering</a></p>
   </section>
 </main>
 
-<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
-<script>
-  (function () {
-    var btn = document.getElementById('backToTop');
-    if (!btn) return;
-    function update() { btn.classList.toggle('show', window.scrollY > 400); }
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-    btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  })();
-</script>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">&#8593;</button>
+<script src="site.js" defer></script>
 </body>
 </html>

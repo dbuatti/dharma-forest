@@ -13,6 +13,7 @@
 <script>location.replace('https://dharma-circle-private.vercel.app/' + location.search + location.hash);</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <main class="wrap narrow" id="main">
   <section class="card">
     <h2 class="section">Moved</h2>
@@ -21,16 +22,7 @@
   </section>
 </main>
 
-<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
-<script>
-  (function () {
-    var btn = document.getElementById('backToTop');
-    if (!btn) return;
-    function update() { btn.classList.toggle('show', window.scrollY > 400); }
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-    btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  })();
-</script>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">&#8593;</button>
+<script src="site.js" defer></script>
 </body>
 </html>

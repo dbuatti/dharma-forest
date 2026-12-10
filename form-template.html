@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <meta name="description" content="Sign up for Dharma Circle Retreats gatherings, for RETREAT NAME HERE, DATE, PLACE.">
 <meta name="theme-color" content="#434762">
 <meta name="color-scheme" content="light">
@@ -56,7 +57,7 @@
 
 <header class="hero">
   <div class="topbar">
-    <a class="brand" href="https://www.dharmacircle.com.au/" target="_blank" rel="noopener noreferrer">Dharma Circle</a>
+    <a class="brand" href="index.html">Dharma Circle</a>
     <nav class="nav">
       <a class="active" href="signup.html" aria-current="page">Sign up</a>
     </nav>
@@ -91,7 +92,7 @@
     <input type="hidden" name="_replyto" value="email">
     <input type="hidden" name="_captcha" value="false">
     <input type="hidden" name="_template" value="box">
-    <input type="hidden" name="_next" value="https://dbuatti.github.io/dharma-forest/signup.html#sent">
+    <input type="hidden" name="_next" value="signup.html#sent">
     <input type="hidden" name="_autoresponse" value="Thank you for signing up for Dharma Circle Retreats. We have received your details and will be in touch soon with the next steps. Warmly, Dharma Circle Retreats">
     <!-- Honeypot: must stay empty. Bots that fill it are dropped by FormSubmit. -->
     <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
@@ -252,16 +253,7 @@
     }
   });
 </script>
-<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
-<script>
-  (function () {
-    var btn = document.getElementById('backToTop');
-    if (!btn) return;
-    function update() { btn.classList.toggle('show', window.scrollY > 400); }
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-    btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  })();
-</script>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">&#8593;</button>
+<script src="site.js" defer></script>
 </body>
 </html>
