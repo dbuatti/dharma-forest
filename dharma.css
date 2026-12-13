@@ -309,14 +309,23 @@ button:focus-visible, .tabbar button:focus-visible { outline-offset: 1px; }
 @media (max-width: 520px) { .metrics.four { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .hero { min-height: 280px; padding-bottom: 48px; } }
 .nav a { min-height: 28px; display: inline-flex; align-items: center; }
+@media (max-width: 640px) {
+  /* The nav wraps under the brand on phones; keep it clear of the title. */
+  .hero-inner { margin-top: auto; padding-top: 26px; }
+  .hero h1 { font-size: 1.85rem; line-height: 1.2; }
+  .hero .mantra { font-size: .95rem; }
+}
 @media (max-width: 420px) {
   .topbar { padding: 14px 18px; gap: 6px 12px; flex-wrap: wrap; }
   .brand { font-size: .74rem; }
   .nav { gap: 6px 14px; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; flex-wrap: nowrap; padding-bottom: 2px; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { font-size: .68rem; white-space: nowrap; min-height: 34px; padding-bottom: 2px; }
+  /* The topbar is absolute and wraps onto two lines here, so the hero
+     needs to start below it rather than under it. */
+  .hero { min-height: 330px; padding-top: 104px; padding-bottom: 40px; }
   .hero-inner { padding: 0 18px; }
-  .hero h1 { font-size: clamp(1.8rem, 8vw, 2.7rem); }
+  .hero h1 { font-size: clamp(1.75rem, 7.6vw, 2.4rem); line-height: 1.22; }
   .wrap { padding: 28px 18px 60px; }
   .lead { font-size: 1rem; }
   .grid { gap: 14px; }
@@ -445,3 +454,41 @@ button:focus-visible, .tabbar button:focus-visible { outline-offset: 1px; }
 .gathering-copy li { margin-bottom: 10px; }
 .gathering-copy a { color: var(--teal-deep); }
 @media (max-width: 640px) { .gathering-copy { font-size: 1.04rem; } }
+
+/* ---------- Buttons used on links ---------- */
+.btn {
+  display: inline-block; font: inherit; font-size: .78rem; letter-spacing: .16em;
+  font-weight: 700; text-transform: uppercase; text-decoration: none;
+  padding: 14px 26px; border-radius: var(--radius-sm); border: 1px solid var(--indigo);
+  transition: background .15s ease, transform .1s ease, color .15s ease;
+}
+.btn-primary { background: var(--indigo); color: #fff; }
+.btn-primary:hover, .btn-primary:focus-visible { background: var(--indigo-soft); color: #fff; }
+.btn-primary:active { transform: scale(.985); }
+.btn-ghost { background: transparent; color: var(--indigo); }
+.btn-ghost:hover, .btn-ghost:focus-visible { background: rgba(51,56,86,.06); }
+.btn + .btn { margin-left: 12px; }
+
+/* ---------- Key facts summary ---------- */
+.summary { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px 28px; margin: 0 0 24px; }
+.summary div { border-top: 1px solid var(--line); padding-top: 10px; }
+.summary dt { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted-ink, #6b6b78); font-weight: 700; margin-bottom: 4px; }
+.summary dd { margin: 0; font-size: .98rem; color: var(--indigo); line-height: 1.45; }
+
+/* ---------- On-page contents ---------- */
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.toc a {
+  font-size: .82rem; text-decoration: none; color: var(--indigo);
+  border: 1px solid var(--line); background: #fff; border-radius: 999px;
+  padding: 7px 14px; transition: border-color .15s ease, background .15s ease;
+}
+.toc a:hover, .toc a:focus-visible { border-color: var(--indigo-soft); background: var(--paper); }
+
+/* ---------- Anchors clear the top of the viewport ---------- */
+[id] { scroll-margin-top: 24px; }
+
+@media (max-width: 640px) {
+  .summary { grid-template-columns: 1fr; gap: 14px; }
+  .btn { width: 100%; text-align: center; }
+  .btn + .btn { margin: 10px 0 0; }
+}
