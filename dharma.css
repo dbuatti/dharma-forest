@@ -421,15 +421,6 @@ button:focus-visible, .tabbar button:focus-visible { outline-offset: 1px; }
 .back-to-top.show { opacity: 1; visibility: visible; }
 .back-to-top:hover { background: var(--indigo-soft); transform: translateY(-2px); }
 
-/* ---------- Breadcrumbs ---------- */
-.breadcrumb {
-  font-size: .7rem; letter-spacing: .12em; color: var(--muted);
-  margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
-}
-.breadcrumb a { color: var(--muted); border-bottom: 1px solid transparent; }
-.breadcrumb a:hover { color: var(--indigo); border-bottom-color: var(--indigo); }
-.breadcrumb span { color: #b2adb7; }
-
 
 /* ---------- Print ---------- */
 @media print {
