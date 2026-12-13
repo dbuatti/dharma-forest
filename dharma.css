@@ -448,9 +448,9 @@ button:focus-visible, .tabbar button:focus-visible { outline-offset: 1px; }
 
 /* ---------- Gathering page ---------- */
 .gathering-copy { font-size: 1.08rem; line-height: 1.65; }
-  .gathering-copy h2 { font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; color: var(--indigo); font-weight: 700; margin: 30px 0 10px; }
-  .gathering-copy h2:first-child { margin-top: 0; }
-  .gathering-copy ul { margin: 0 0 16px; padding-left: 22px; }
-  .gathering-copy li { margin-bottom: 10px; }
-  .gathering-copy a { color: var(--teal-deep); }
-  @media (max-width: 640px) { .gathering-copy { font-size: 1.04rem; } }
+.gathering-copy h2 { font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; color: var(--indigo); font-weight: 700; margin: 30px 0 10px; }
+.gathering-copy h2:first-child { margin-top: 0; }
+.gathering-copy ul { margin: 0 0 16px; padding-left: 22px; }
+.gathering-copy li { margin-bottom: 10px; }
+.gathering-copy a { color: var(--teal-deep); }
+@media (max-width: 640px) { .gathering-copy { font-size: 1.04rem; } }
