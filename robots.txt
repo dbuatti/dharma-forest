@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+# Archives and stubs stay out of the index.
+Disallow: /day.html
+Disallow: /signup-2026-12-dharma-forest.html
+Disallow: /form-template.html
+Disallow: /how-to-plant.html
+Disallow: /shopping.html
+Disallow: /for-bal.html
+Disallow: /gathering.html
+Disallow: /home.html
+Disallow: /signup-amherst-january-2027.html
+
+Sitemap: https://dbuatti.github.io/dharma-forest/sitemap.xml
