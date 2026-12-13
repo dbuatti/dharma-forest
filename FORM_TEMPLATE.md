@@ -1,35 +1,49 @@
-# Sign-up form template
+# Sign-up forms — how they work now
 
-`form-template.html` is a starter copy of the public sign-up form (FormSubmit variant, see step 3). It is marked `noindex` and should not be linked publicly. Use it to create a form for a new retreat without rebuilding the form each time.
+There is one live form per retreat. `signup.html` is always the next
+retreat's form; finished forms are frozen as archive files. See
+`RETREATS.md` for the registry and the rollover checklist. Nothing is
+overwritten without an archive copy first.
 
-## How to create a new retreat form
+## How to create the form for a new retreat
 
-1. Copy `form-template.html` to a new file, named for the retreat, e.g.
-   `signup-2027-01-amherst.html`.
-2. Edit the retreat details near the top of the page:
-   - the `<h1>` and intro paragraphs (date, time, place, host)
-   - the `dl class="details"` block
-   - the "Which gathering?" checkboxes: set the `value` of the relevant
-     `input[name="event"]` to the new retreat name and update its label.
-3. Decide the backend first, then keep it consistent. The live `signup.html`
-   now posts to the private site's sign-ups API
-   (`https://dharma-circle-private.vercel.app/api/signups`), so responses also
-   appear in the admin viewer. This template still posts to FormSubmit only
-   (same retreat inbox, no admin-viewer row, and a shorter field set). If you
-   copy this template, either port the API payload from `signup.html` or keep
-   FormSubmit deliberately and note the trade-off. Do not add any Supabase key
-   to the page.
-4. Keep the hidden `_subject` value distinctive so replies are easy to sort in
-   the inbox, e.g. `Retreat, 23 Jan 2027, Amherst`.
-5. Push the public repo. Update the retreat's link in the private site and add
-   the new `event` value to the known list in the private `signups.html` so it
-   appears in the retreat filter.
+Full checklist in `RETREATS.md`. In short:
 
-## What the template already gives you
+1. Archive the current live form first: copy `signup.html` to
+   `signup-YYYY-MM-<slug>.html`, add the “this gathering has finished”
+   banner and `noindex,nofollow`, commit separately.
+2. Copy `form-template.html` (now the API-based version, marked
+   `noindex`, with `REPLACE` markers) to `signup.html` and fill every
+   marker: retreat name/dates/place, the pre-ticked `event` checkbox,
+   arrival-day and camping-night options, and any retreat-specific
+   section.
+3. Keep posting to the private sign-ups API
+   (`https://dharma-circle-private.vercel.app/api/signups`) so responses
+   appear in the admin viewer. Field names must stay compatible with
+   `api/signups.js`. Never put a Supabase key in the page (the anon key
+   in the private viewer is a separate, RLS-protected thing).
+4. Add the new `event` value to the known list in the private
+   `signups.html` viewer, and a row to `RETREATS.md`.
+5. Update the home page (`index.html`) to the new gathering and push.
+   Verify live before announcing.
+
+## What the form gives every retreat
 
 - Inline form with no iframe, so it scrolls naturally on iPhone.
-- Conditional fields: "How many places?" and accommodation preference.
-- Honeypot, AJAX submit, inline success/error and aria live status.
-- No-JS fallback via `#sent`.
-- Autoresponse to the submitter, signed "Warmly, Dharma Circle Retreats".
-- Shared styles from `dharma.css`, so the new form matches every other page.
+- Conditional fields: “How many people?” hides unless “I’m coming”;
+  spare-seats only when offering lifts.
+- Honeypot, AJAX submit against the sign-ups API with inline
+  success/error, aria-live status, honeypot bot drop.
+- Shared styles from `dharma.css` and `site.js`, so every retreat's form
+  matches the site.
+
+## History
+
+- December 2026 (Dharma Forest planting day): form archived at
+  `signup-2026-12-dharma-forest.html`, recoverable verbatim from git
+  (`git show 2f25fc3:signup.html` is the pre-archive original).
+- January 2027 (Amherst long weekend): live at `signup.html` since
+  14 Dec 2026.
+- The old FormSubmit-based template was retired 14 Dec 2026; the template
+  is now derived from the live API form so the two can never diverge
+  silently again.
