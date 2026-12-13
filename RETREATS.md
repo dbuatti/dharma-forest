@@ -42,3 +42,14 @@ index; git is the backup of last resort, not the archive of record.
 - Monday 25 Jan finish time — shown as “to be confirmed” on the form.
 - Cost / dana — not stated on the form until Sam confirms.
 - Venue — Talbot Hall appeal pending; form plans on the farm basis.
+
+## Tree pages (consolidated 14 Dec 2026)
+
+All tree-related public content lives on the one page, `trees.html`
+(for the Dharma Circle crew to look at and browse): species, where to
+get trees, spacing, guards, mulch, the full planting method
+(`#how-to-plant`), the shopping list (`#shopping-list`) and sources.
+`how-to-plant.html`, `shopping.html` and `for-bal.html` are redirect
+stubs to the matching anchors on `trees.html`; old links keep working.
+The two duplicated short planting summaries from the separate pages
+were dropped in the merge; no other content was removed.
