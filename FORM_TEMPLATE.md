@@ -30,8 +30,13 @@ Full checklist in `RETREATS.md`. In short:
 ## What the form gives every retreat
 
 - Inline form with no iframe, so it scrolls naturally on iPhone.
-- Conditional fields: “How many people?” hides unless “I’m coming”;
-  spare-seats only when offering lifts.
+- Conditional fields: “I am interested” or “I have a question” hides the
+  booking-only sections (arrival, care, day); “How many people?” hides
+  unless “I’m coming”; spare seats only when offering lifts; camping
+  nights only for camping or not-sure-yet.
+- Sticky progress bar that names the current section and adapts to hidden
+  sections; confirmation panel sits outside the form so hiding the form on
+  success cannot hide the confirmation.
 - Honeypot, AJAX submit against the sign-ups API with inline
   success/error, aria-live status, honeypot bot drop.
 - Shared styles from `dharma.css` and `site.js`, so every retreat's form
