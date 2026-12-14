@@ -135,7 +135,7 @@
     <section class="card">
       <h2 class="section">Getting there and staying, for the January retreat</h2>
       <div class="row2">
-        <label class="field"><span>Which day are you arriving?</span><select name="arrival_day"><option value="">Please choose</option><option>Friday 22 January</option><option>Saturday 23 January</option><option>Sunday 24 January</option><option>Monday 25 January</option><option>Not sure yet</option></select></label>
+        <label class="field"><span>Which day are you arriving?</span><select name="arrival_day"><option value="">Please choose</option><option>Friday 22 January</option><option>Saturday 23 January</option><option>Sunday 24 January</option><option>Not sure yet</option></select></label>
         <label class="field"><span>About what time?</span><input type="text" name="arrival_time" placeholder="For example, 4pm Friday or 9am Saturday"></label>
       </div>
       <label class="field" style="margin-top:18px"><span>Where will you stay?</span><select name="accommodation"><option value="">Please choose</option><option>Camping on site</option><option>Hotel or guesthouse nearby</option><option>I'll arrange my own</option><option>I'm coming for the day, no accommodation needed</option><option>Not sure yet</option></select><span class="hint">Camping is simple. Toilets and a water supply are being sorted for January; we will tell everyone who signs up exactly what to expect.</span></label>
@@ -260,11 +260,6 @@
     inp.addEventListener('input', () => syncFieldError(inp, errId));
     inp.addEventListener('blur', () => syncFieldError(inp, errId));
   });
-  if (location.hash === '#sent') {
-    done.classList.add('show');
-    form.style.display = 'none';
-    window.scrollTo(0, 0);
-  }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const submit = form.querySelector('button.submit');
