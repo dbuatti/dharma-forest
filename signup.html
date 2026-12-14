@@ -20,8 +20,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dharma Circle Retreats, Sign Up">
 <meta property="og:description" content="Amherst long weekend retreat, Friday 22 to Monday 25 January 2027. Venue to be confirmed.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://dbuatti.github.io/dharma-forest/signup.html">
+<meta property="og:image" content="https://dbuatti.github.io/dharma-forest/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dharma Circle, Amherst long weekend retreat, 22 to 25 January 2027. The heart of freedom is love.">
+<meta name="twitter:title" content="Sign up, Amherst long weekend retreat, January 2027">
+<meta name="twitter:description" content="Amherst long weekend retreat, Friday 22 to Monday 25 January 2027. Venue to be confirmed.">
+<meta name="twitter:image" content="https://dbuatti.github.io/dharma-forest/og-image.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -56,7 +63,7 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="hero">
+<header class="hero narrow-hero">
   <div class="topbar">
     <a class="brand" href="index.html">Dharma Circle</a>
         <nav class="nav" aria-label="Primary">
@@ -72,7 +79,7 @@
   </div>
 </header>
 
-<main class="wrap" id="main">
+<main class="wrap narrow signup-main" id="main">
 
   <section class="card" role="group" aria-labelledby="heading-gathering-info">
     <h2 class="section" id="heading-gathering-info">The gathering</h2>
@@ -91,13 +98,22 @@
 
   <div class="callout">When you send this form, your details go to the Dharma Circle retreat inbox. We will only use them to get in touch about retreats and gatherings, and you can ask us to remove them at any time.</div>
 
-  <div class="form-progress" role="progressbar" aria-label="Form progress" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
-    <div class="step current" title="1. Your details"></div>
-    <div class="step" title="2. What would you like?"></div>
-    <div class="step" title="3. Which gathering?"></div>
-    <div class="step" title="4. Getting there"></div>
-    <div class="step" title="5. To look after you"></div>
-    <div class="step" title="6. Keeping in touch"></div>
+  <p class="form-intro-note">Takes about two minutes. Only your name and email are required, and you can skip anything that doesn’t apply.</p>
+
+  <div class="form-progress-wrap" id="form-progress-wrap">
+    <div class="progress-head">
+      <span class="progress-label" id="progress-label">First, the essentials</span>
+      <span class="progress-count" id="progress-count">Step 1 of 7</span>
+    </div>
+    <div class="form-progress" role="progressbar" aria-label="Form progress" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" aria-describedby="progress-label">
+      <div class="step current"></div>
+      <div class="step"></div>
+      <div class="step"></div>
+      <div class="step"></div>
+      <div class="step"></div>
+      <div class="step"></div>
+      <div class="step"></div>
+    </div>
   </div>
 
   <form id="signup" action="https://dharma-circle-private.vercel.app/api/signups" method="POST" aria-busy="false">
@@ -110,7 +126,7 @@
         <label class="field"><span>Your name</span><input type="text" name="name" placeholder="First and last name" required minlength="2" autocomplete="name" autocapitalize="words" inputmode="text" aria-describedby="err-name"><span class="field-error" id="err-name" aria-live="polite"></span></label>
         <label class="field"><span>Email</span><input type="email" name="email" placeholder="you@example.com" required autocomplete="email" inputmode="email" aria-describedby="err-email"><span class="field-error" id="err-email" aria-live="polite"></span></label>
       </div>
-      <label class="field"><span>Phone</span><input type="tel" name="phone" placeholder="04..." inputmode="tel" autocomplete="tel" pattern="(\+61\s?(?:[0-9]\s?){9}|04[0-9]{8})" title="Australian mobile, 04... or +61..." aria-describedby="err-phone"><span class="field-error" id="err-phone" aria-live="polite"></span><span class="hint">Optional, only if you are happy for us to call or text.</span></label>
+      <label class="field"><span>Phone</span><input type="tel" name="phone" placeholder="04..." inputmode="tel" autocomplete="tel" pattern="(\+61\s?(?:[0-9]\s?){9}|04[0-9]{8})" title="Australian mobile, 04... or +61..." aria-describedby="err-phone phone-hint"><span class="field-error" id="err-phone" aria-live="polite"></span><span class="hint" id="phone-hint">Optional, only if you are happy for us to call or text.</span></label>
     </section>
 
     <section class="card" role="group" aria-labelledby="heading-commitment">
@@ -132,7 +148,7 @@
       <label class="field" style="margin-top:20px"><span>If there is a particular retreat you are asking about, which one?</span><input type="text" name="which" placeholder="For example, a day retreat or an overnight retreat"></label>
     </section>
 
-    <section class="card">
+    <section class="card booking-only">
       <h2 class="section">Getting there and staying, for the January retreat</h2>
       <div class="row2">
         <label class="field"><span>Which day are you arriving?</span><select name="arrival_day"><option value="">Please choose</option><option>Friday 22 January</option><option>Saturday 23 January</option><option>Sunday 24 January</option><option>Not sure yet</option></select></label>
@@ -152,7 +168,7 @@
       <label class="field" style="margin-top:14px"><span>Emergency contact (name and phone)</span><input type="text" name="emergency_contact" placeholder="Someone we can reach on the day"></label>
     </section>
 
-    <section class="card">
+    <section class="card booking-only">
       <h2 class="section">To look after you</h2>
       <label class="field"><span>Dietary needs</span><input type="text" name="dietary" placeholder="For example, gluten free, vegetarian, allergies"><span class="hint">This helps us plan food. Please include anything we should know.</span></label>
 
@@ -160,7 +176,7 @@
       <label class="field"><span>Have you been to a Sangha retreat before?</span><select name="before"><option value="">Please choose</option><option>Yes</option><option>No, this would be my first</option><option>Not sure</option></select><span class="hint">This helps us keep our list current.</span></label>
     </section>
 
-    <section class="card">
+    <section class="card booking-only">
       <h2 class="section">For the day</h2>
       <label class="field"><span>Additional guests (names, ages, dietary)</span><textarea name="guests" placeholder="If you are bringing family or friends, list them here" autocapitalize="sentences"></textarea><span class="hint">Optional. Helps us plan food and space for more than one place.</span></label>
       <div role="group" aria-labelledby="heading-help" style="margin-top:18px">
@@ -176,70 +192,152 @@
       <label class="checkline"><input type="checkbox" name="confirm"><span>I understand I can let you know if my plans change.</span></label>
       <label class="field" style="margin-top:20px"><span>Your question or anything else you would like to say</span><textarea name="message" placeholder="We read every message" autocapitalize="sentences"></textarea></label>
       <button class="submit" type="submit">Send my details</button>
-      <div class="done" id="done" role="status" aria-live="polite" tabindex="-1">Thank you, your details are on their way. We will be in touch soon with the next steps.</div>
-      <div class="form-error hidden" id="form-error" role="alert" aria-live="assertive" style="margin-top:12px;padding:14px 16px;border-left:3px solid #b33a3a;background:#fbe9e9;color:#7a1f1f;font-size:.9rem;"></div>
+      <div class="form-error hidden" id="form-error" role="alert" aria-live="assertive" tabindex="-1" style="margin-top:12px;padding:14px 16px;border-left:3px solid #b33a3a;background:#fbe9e9;color:#7a1f1f;font-size:.9rem;"></div>
       <p class="note">We will only use these details for retreats and gatherings. You can ask us to remove them at any time. We usually reply within a couple of days.</p>
     </section>
   </form>
+
+  <section class="done" id="done" role="status" aria-live="polite" tabindex="-1">
+    <p class="done-kicker">Sent</p>
+    <h2>Thank you, your details are on their way.</h2>
+    <p>We will be in touch soon with the next steps. If you have a question, we usually reply within a couple of days.</p>
+    <p>If anything changes or you need to add something, email <a href="mailto:dharmacircleretreats@gmail.com">dharmacircleretreats@gmail.com</a>.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="index.html">Back to the gathering</a>
+      <a class="btn btn-ghost" href="trees.html">Explore our trees</a>
+    </div>
+  </section>
 </main>
 
-<footer>Warmly, Dharma Circle Retreats</footer>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-brand">Dharma Circle</p>
+    <p class="footer-mantra">The heart of freedom is love.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="index.html">The gathering</a>
+      <a href="trees.html">Our trees</a>
+      <a href="signup.html">Sign up</a>
+      <a href="mailto:dharmacircleretreats@gmail.com">Email us</a>
+    </nav>
+    <p class="footer-note">Dharma Circle Retreats · Amherst, Victoria</p>
+  </div>
+</footer>
 
 <script>
+  const form = document.getElementById('signup');
+  const done = document.getElementById('done');
+  const errorEl = document.getElementById('form-error');
+  const progressWrap = document.getElementById('form-progress-wrap');
+  const progressBar = progressWrap.querySelector('.form-progress');
+  const progressSteps = Array.from(progressBar.querySelectorAll('.step'));
+  const progressLabel = document.getElementById('progress-label');
+  const progressCount = document.getElementById('progress-count');
+  const introNote = document.querySelector('.form-intro-note');
+
   const commitmentRadios = document.querySelectorAll('input[name="commitment"]');
   const placesField = document.getElementById('places-field');
   const placesSelect = placesField.querySelector('select');
+  const bookingOnly = Array.from(form.querySelectorAll('.booking-only'));
+  const transportRadios = document.querySelectorAll('input[name="transport"]');
+  const spareSeatsField = document.getElementById('spare-seats-field');
+  const accommodationSelect = form.querySelector('select[name="accommodation"]');
+  const campingNightsField = form.querySelector('select[name="camping_nights"]')?.closest('.field');
+
+  function setControlsDisabled(container, disabled) {
+    container.querySelectorAll('input, select, textarea').forEach((el) => { el.disabled = disabled; });
+  }
+
   function syncPlaces() {
-    const val = document.querySelector('input[name="commitment"]:checked').value;
-    const show = val === 'booking';
+    const checked = document.querySelector('input[name="commitment"]:checked');
+    const show = !!checked && checked.value === 'booking';
     placesField.classList.toggle('hidden', !show);
     placesSelect.disabled = !show;
   }
-  commitmentRadios.forEach(r => r.addEventListener('change', syncPlaces));
-  syncPlaces();
 
-  // Show spare-seats field only when offering lifts.
-  const transportRadios = document.querySelectorAll('input[name="transport"]');
-  const spareSeatsField = document.getElementById('spare-seats-field');
   function syncSpareSeats() {
     if (!spareSeatsField) return;
     const checked = document.querySelector('input[name="transport"]:checked');
-    const show = checked && checked.value === 'offer';
+    const show = !!checked && checked.value === 'offer';
     spareSeatsField.classList.toggle('hidden', !show);
     const sel = spareSeatsField.querySelector('select');
     if (sel) sel.disabled = !show;
     if (!show && sel) sel.value = '';
   }
-  transportRadios.forEach(r => r.addEventListener('change', syncSpareSeats));
-  syncSpareSeats();
 
-  // Progress bar reflects where you actually are, not a fixed "all done".
-  (function () {
-    const bar = document.querySelector('.form-progress');
-    if (!bar) return;
-    const steps = Array.from(bar.querySelectorAll('.step'));
-    const sections = Array.from(document.querySelectorAll('#signup > section.card'));
-    if (!steps.length || !sections.length) return;
-    function sync() {
-      const line = window.scrollY + window.innerHeight * 0.3;
-      let at = 0;
-      sections.forEach((s, i) => { if (s.offsetTop <= line) at = i; });
-      if (window.scrollY + window.innerHeight >= document.body.scrollHeight - 80) at = sections.length - 1;
-      steps.forEach((st, i) => {
-        st.classList.toggle('done', i < at);
-        st.classList.toggle('current', i === at);
-      });
-      bar.setAttribute('aria-valuenow', String(at + 1));
+  function syncCampingNights() {
+    if (!campingNightsField) return;
+    const val = accommodationSelect ? accommodationSelect.value : '';
+    const show = val === 'Camping on site' || val === 'Not sure yet';
+    campingNightsField.classList.toggle('hidden', !show);
+    const sel = campingNightsField.querySelector('select');
+    if (sel) sel.disabled = !show;
+    if (!show && sel) sel.value = '';
+  }
+
+  function syncCommitment() {
+    syncPlaces();
+    const checked = document.querySelector('input[name="commitment"]:checked');
+    const show = !!checked && checked.value === 'booking';
+    bookingOnly.forEach((section) => {
+      section.classList.toggle('hidden', !show);
+      setControlsDisabled(section, !show);
+    });
+    if (show) {
+      syncSpareSeats();
+      syncCampingNights();
     }
-    window.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync);
-    sync();
-  })();
+    if (typeof syncProgress === 'function') syncProgress();
+  }
 
-  const form = document.getElementById('signup');
-  const done = document.getElementById('done');
-  const errorEl = document.getElementById('form-error');
+  commitmentRadios.forEach((r) => r.addEventListener('change', syncCommitment));
+  transportRadios.forEach((r) => r.addEventListener('change', syncSpareSeats));
+  if (accommodationSelect) accommodationSelect.addEventListener('change', syncCampingNights);
+  syncCommitment();
+
+  function visibleSections() {
+    return Array.from(form.querySelectorAll(':scope > section.card')).filter((s) => !s.classList.contains('hidden'));
+  }
+
+  function syncProgress() {
+    if (!progressBar) return;
+    const sections = visibleSections();
+    if (!sections.length) return;
+    const line = window.scrollY + window.innerHeight * 0.3;
+    let at = 0;
+    sections.forEach((s, i) => {
+      const top = s.getBoundingClientRect().top + window.scrollY;
+      if (top <= line) at = i;
+    });
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 120) at = sections.length - 1;
+    progressSteps.forEach((st, i) => {
+      st.hidden = i >= sections.length;
+      st.classList.toggle('done', i < at);
+      st.classList.toggle('current', i === at);
+    });
+    const title = sections[at].querySelector('h2')?.textContent.trim() || '';
+    progressLabel.textContent = title;
+    progressCount.textContent = 'Step ' + (at + 1) + ' of ' + sections.length;
+    progressBar.setAttribute('aria-valuenow', String(at + 1));
+    progressBar.setAttribute('aria-valuemax', String(sections.length));
+    progressBar.setAttribute('aria-valuetext', 'Step ' + (at + 1) + ' of ' + sections.length + ': ' + title);
+    progressWrap.classList.toggle('is-stuck', progressWrap.getBoundingClientRect().top <= 1);
+  }
+  window.addEventListener('scroll', syncProgress, { passive: true });
+  window.addEventListener('resize', syncProgress);
+  syncProgress();
+
+  function showDone() {
+    form.style.display = 'none';
+    form.removeAttribute('aria-busy');
+    progressWrap.classList.add('hidden');
+    if (introNote) introNote.classList.add('hidden');
+    done.classList.add('show');
+    done.scrollIntoView({ block: 'start', behavior: 'auto' });
+    done.focus({ preventScroll: true });
+  }
+
   const nameInput = form.querySelector('input[name="name"]');
+  const emailInput = form.querySelector('input[name="email"]');
   const phoneInput = form.querySelector('input[name="phone"]');
   nameInput.addEventListener('input', () => nameInput.setCustomValidity(nameInput.value.trim().length >= 2 ? '' : 'Please enter your first and last name.'));
   phoneInput.addEventListener('input', () => {
@@ -247,7 +345,7 @@
     phoneInput.setCustomValidity(v === '' || /^(?:\+61\s?(?:[0-9]\s?){9}|04[0-9]{8})$/.test(v) ? '' : 'Please enter a valid Australian mobile, 04... or +61...');
   });
 
-  // Inline validation messages (additive, does not override the forms agent logic)
+  // Inline validation messages (additive, does not override browser validation)
   function syncFieldError(input, errorId) {
     const el = document.getElementById(errorId);
     if (!el) return;
@@ -255,23 +353,20 @@
     el.textContent = msg;
     input.setAttribute('aria-invalid', msg ? 'true' : 'false');
   }
-  [nameInput, form.querySelector('input[name="email"]'), phoneInput].forEach((inp) => {
+  [nameInput, emailInput, phoneInput].forEach((inp) => {
     const errId = 'err-' + inp.name;
     inp.addEventListener('input', () => syncFieldError(inp, errId));
     inp.addEventListener('blur', () => syncFieldError(inp, errId));
   });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const submit = form.querySelector('button.submit');
     const honey = form.querySelector('input[name="_honey"]');
     if (honey && honey.value) {
-      done.classList.add('show');
-      form.style.display = 'none';
-      window.scrollTo(0, 0);
-      done.focus();
+      showDone();
       return;
     }
-    // Validate
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
@@ -320,11 +415,7 @@
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Request failed');
-      done.classList.add('show');
-      form.style.display = 'none';
-      form.removeAttribute('aria-busy');
-      window.scrollTo(0, 0);
-      done.focus();
+      showDone();
     } catch (err) {
       errorEl.innerHTML = 'Sorry, something went wrong sending your details. Please try again, or <a href="mailto:dharmacircleretreats@gmail.com">email us directly</a>.';
       errorEl.classList.remove('hidden');

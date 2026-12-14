@@ -18,11 +18,47 @@
 <meta property="og:title" content="Amherst long weekend retreat, 22 to 25 January 2027">
 <meta property="og:description" content="Arrival from Friday late afternoon, full days Saturday and Sunday, gentle finish Monday. Amherst, venue to be confirmed. Please sign up.">
 <meta property="og:url" content="https://dbuatti.github.io/dharma-forest/">
+<meta property="og:image" content="https://dbuatti.github.io/dharma-forest/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dharma Circle, Amherst long weekend retreat, 22 to 25 January 2027. The heart of freedom is love.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Amherst long weekend retreat, 22 to 25 January 2027">
+<meta name="twitter:description" content="Arrival from Friday late afternoon, full days Saturday and Sunday, gentle finish Monday. Amherst, venue to be confirmed.">
+<meta name="twitter:image" content="https://dbuatti.github.io/dharma-forest/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="dharma.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Amherst long weekend retreat",
+  "description": "Annual January retreat hosted by Samantha Coker-Godson in Amherst, Victoria. Arrival from Friday late afternoon, full days Saturday and Sunday, gentle finish Monday. Venue to be confirmed.",
+  "startDate": "2027-01-22T16:00:00+11:00",
+  "endDate": "2027-01-25",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+    "@type": "Place",
+    "name": "Amherst",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Amherst",
+      "addressRegion": "VIC",
+      "postalCode": "3371",
+      "addressCountry": "AU"
+    }
+  },
+  "organizer": {
+    "@type": "Organization",
+    "name": "Dharma Circle Retreats",
+    "url": "https://www.dharmacircle.com.au/"
+  }
+}
+</script>
 </head>
 <body>
 
@@ -72,29 +108,39 @@
     <p>So we know who is coming and can plan food, camping and lifts, <a href="signup.html">please sign up</a>. The form asks which days you hope to come and where you would stay. The Monday finish time is still to be confirmed, and we will write to everyone who signs up before the retreat.</p>
     <p>If the form doesn’t work, you’re welcome to reply to Sam in the WhatsApp group instead.</p>
 
-    <section class="card">
-      <h2 class="section">When &amp; where</h2>
-      <ul>
-        <li><b>Friday 22 January, late afternoon:</b> arrival welcome, set up camp</li>
-        <li><b>Saturday 23 January:</b> full day</li>
-        <li><b>Sunday 24 January:</b> full day</li>
-        <li><b>Monday 25 January:</b> gentle finish (finish time to be confirmed)</li>
-      </ul>
-      <p class="note">Amherst, Victoria. The venue is to be confirmed while the Talbot Hall appeal is decided; we are planning on the basis that the retreat will be at the farm. Simple camping, or local accommodation if you prefer. <a href="signup.html">Sign up here</a>.</p>
-    </section>
+    <h2>When &amp; where</h2>
+    <ol class="days">
+      <li class="day">
+        <span class="day-date">Fri 22 Jan</span>
+        <span class="day-what"><b>Arrival welcome, set up camp</b><span>From late afternoon</span></span>
+      </li>
+      <li class="day">
+        <span class="day-date">Sat 23 Jan</span>
+        <span class="day-what"><b>Full day</b></span>
+      </li>
+      <li class="day">
+        <span class="day-date">Sun 24 Jan</span>
+        <span class="day-what"><b>Full day</b></span>
+      </li>
+      <li class="day">
+        <span class="day-date">Mon 25 Jan</span>
+        <span class="day-what"><b>Gentle finish</b><span>Finish time to be confirmed</span></span>
+      </li>
+    </ol>
+    <p class="days-note">Amherst, Victoria. The venue is to be confirmed while the Talbot Hall appeal is decided; we are planning on the basis that the retreat will be at the farm. Simple camping, or local accommodation if you prefer. <a href="signup.html">Sign up here</a>.</p>
 
     <h2>What to bring</h2>
-    <ul>
-      <li>Yoga mat and meditation cushion, and a blanket or two if you’d like them for sitting.</li>
-      <li>A water bottle. Water is precious in the countryside, so please bring what you’ll need to drink.</li>
+    <ul class="bring-grid">
+      <li><b>Yoga mat and meditation cushion</b>, and a blanket or two if you’d like them for sitting.</li>
+      <li><b>A water bottle.</b> Water is precious in the countryside, so please bring what you’ll need to drink.</li>
       <li><b>Sun protection:</b> a sun hat, sunscreen and sunglasses.</li>
-      <li>Mosquito repellent, a warm layer for the morning, and a torch if you’re camping.</li>
+      <li><b>Mosquito repellent</b>, a warm layer for the morning, and a torch if you’re camping.</li>
     </ul>
 
     <h2>Communications</h2>
     <p>We are likely to add everyone to a WhatsApp group for easy communications close to the date. If this doesn’t work for you, please let us know.</p>
 
-    <p>If you have any questions or need any support, feel free to reach out.</p>
+    <p>If you have any questions or need any support, feel free to reach out, or email <a href="mailto:dharmacircleretreats@gmail.com">dharmacircleretreats@gmail.com</a>.</p>
 
     <p>Thank you.</p>
 
@@ -107,7 +153,19 @@
 
 </main>
 
-<footer>Warmly, Dharma Circle Retreats</footer>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-brand">Dharma Circle</p>
+    <p class="footer-mantra">The heart of freedom is love.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="index.html">The gathering</a>
+      <a href="trees.html">Our trees</a>
+      <a href="signup.html">Sign up</a>
+      <a href="mailto:dharmacircleretreats@gmail.com">Email us</a>
+    </nav>
+    <p class="footer-note">Dharma Circle Retreats · Amherst, Victoria</p>
+  </div>
+</footer>
 
 <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">&#8593;</button>
 <script src="site.js" defer></script>

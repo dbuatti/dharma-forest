@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#242842"/>
+      <stop offset=".42" stop-color="#3b3f5e"/>
+      <stop offset=".68" stop-color="#5f5d7c"/>
+      <stop offset=".84" stop-color="#96808f"/>
+      <stop offset="1" stop-color="#c39d93"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe4c7" stop-opacity=".9"/>
+      <stop offset=".28" stop-color="#f5c7a6" stop-opacity=".46"/>
+      <stop offset=".65" stop-color="#dfa99c" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#dfa99c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e4c3b4" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#e4c3b4" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#e4c3b4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#252840"/>
+      <stop offset="1" stop-color="#1b1e33"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="520" fill="url(#sky)"/>
+
+  <!-- low evening glow -->
+  <ellipse cx="1160" cy="356" rx="330" ry="190" fill="url(#sun)"/>
+  <circle cx="1160" cy="354" r="24" fill="#ffe6cb" opacity=".42"/>
+
+  <!-- far ridge -->
+  <path d="M0 384 C 150 366 300 352 470 366 C 640 380 770 392 920 380 C 1080 367 1190 350 1340 354 C 1470 357 1550 366 1600 372 L1600 520 L0 520 Z" fill="#6d6885" opacity=".55"/>
+
+  <!-- mist settles between the ridges -->
+  <rect x="0" y="378" width="1600" height="54" fill="url(#haze)"/>
+
+  <!-- middle distance -->
+  <path d="M0 414 C 180 398 340 412 520 408 C 720 404 870 384 1050 388 C 1230 392 1410 414 1600 396 L1600 520 L0 520 Z" fill="#474766" opacity=".86"/>
+
+  <!-- nearer ridge -->
+  <path d="M0 446 C 200 424 380 448 590 440 C 800 432 950 408 1160 424 C 1330 437 1480 452 1600 436 L1600 520 L0 520 Z" fill="#333552" opacity=".92"/>
+
+  <!-- foreground -->
+  <path d="M0 486 C 250 460 480 482 720 474 C 960 466 1230 446 1430 466 C 1510 474 1560 478 1600 472 L1600 520 L0 520 Z" fill="url(#near)"/>
+</svg>
