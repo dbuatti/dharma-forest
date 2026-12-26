@@ -66,7 +66,7 @@ body {
   text-wrap: balance;
 }
 h2.section { text-wrap: balance; }
-.hero .mantra { font-size: 1rem; font-weight: 300; opacity: .9; margin: 0; }
+.hero .mantra { font-size: 1rem; font-weight: 400; opacity: .9; margin: 0; }
 
 /* ---------- Topbar ---------- */
 .topbar {
@@ -653,7 +653,7 @@ input, select, textarea { scroll-margin-top: 92px; }
   margin: 0; font-size: .72rem; letter-spacing: .2em;
   text-transform: uppercase; font-weight: 700; color: var(--indigo);
 }
-.footer-mantra { margin: 0; font-size: .95rem; font-weight: 300; color: var(--muted); }
+.footer-mantra { margin: 0; font-size: .95rem; font-weight: 400; color: var(--muted); }
 .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-top: 2px; }
 .footer-nav a {
   font-size: .76rem; letter-spacing: .07em; font-weight: 600;

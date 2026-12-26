@@ -96,19 +96,17 @@
     <p class="note">If you would like to help with setting up or meals, or you have a question before you decide, let us know below.</p>
   </section>
 
-  <div class="callout">When you send this form, your details go to the Dharma Circle retreat inbox. We will only use them to get in touch about retreats and gatherings, and you can ask us to remove them at any time.</div>
+  <div class="callout">When you send this form, your details go to the small Dharma Circle crew who run the retreat. We only use them to plan the retreat and get in touch with you, and you can ask us to remove them at any time.</div>
 
   <p class="form-intro-note">Takes about two minutes. Only your name and email are required, and you can skip anything that doesn’t apply.</p>
 
   <div class="form-progress-wrap" id="form-progress-wrap">
     <div class="progress-head">
-      <span class="progress-label" id="progress-label">First, the essentials</span>
-      <span class="progress-count" id="progress-count">Step 1 of 7</span>
+      <span class="progress-label" id="progress-label">Your details</span>
+      <span class="progress-count" id="progress-count">Step 1 of 5</span>
     </div>
-    <div class="form-progress" role="progressbar" aria-label="Form progress" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" aria-describedby="progress-label">
+    <div class="form-progress" role="progressbar" aria-label="Form progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-describedby="progress-label">
       <div class="step current"></div>
-      <div class="step"></div>
-      <div class="step"></div>
       <div class="step"></div>
       <div class="step"></div>
       <div class="step"></div>
@@ -121,86 +119,74 @@
     <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
 
     <section class="card">
-      <h2 class="section">First, the essentials</h2>
+      <h2 class="section">Your details</h2>
       <div class="row2">
         <label class="field"><span>Your name</span><input type="text" name="name" placeholder="First and last name" required minlength="2" autocomplete="name" autocapitalize="words" inputmode="text" aria-describedby="err-name"><span class="field-error" id="err-name" aria-live="polite"></span></label>
         <label class="field"><span>Email</span><input type="email" name="email" placeholder="you@example.com" required autocomplete="email" inputmode="email" aria-describedby="err-email"><span class="field-error" id="err-email" aria-live="polite"></span></label>
       </div>
-      <label class="field"><span>Phone</span><input type="tel" name="phone" placeholder="04..." inputmode="tel" autocomplete="tel" pattern="(\+61\s?(?:[0-9]\s?){9}|04[0-9]{8})" title="Australian mobile, 04... or +61..." aria-describedby="err-phone phone-hint"><span class="field-error" id="err-phone" aria-live="polite"></span><span class="hint" id="phone-hint">Optional, only if you are happy for us to call or text.</span></label>
+      <label class="field"><span>Phone</span><input type="tel" name="phone" placeholder="04..." inputmode="tel" autocomplete="tel" aria-describedby="err-phone phone-hint"><span class="field-error" id="err-phone" aria-live="polite"></span><span class="hint" id="phone-hint">Optional, but handy on the day. Only if you are happy for us to call or text.</span></label>
     </section>
 
     <section class="card" role="group" aria-labelledby="heading-commitment">
       <h2 class="section" id="heading-commitment">What would you like?</h2>
-      <label class="choice"><input type="radio" name="commitment" value="booking" checked><b>I'm coming</b><small>Please tell us how many people are coming with you below.</small></label>
-      <label class="choice"><input type="radio" name="commitment" value="interested"><b>I am interested, keep me posted</b><small>No commitment. We will let you know when the next retreat or gathering is on.</small></label>
-      <label class="choice"><input type="radio" name="commitment" value="question"><b>I have a question</b><small>Type it in the space at the bottom and we will get back to you.</small></label>
-      <label class="field" id="places-field" style="margin-top:18px"><span>How many people?</span><select name="places"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
-    </section>
-
-    <section class="card" role="group" aria-labelledby="heading-gathering">
-      <h2 class="section" id="heading-gathering">Which gathering?</h2>
-      <div class="events">
-        <!-- Add a new <div class="ev"> line here for each new retreat/gathering. -->
-      <div class="ev"><input type="checkbox" id="e1" name="event" value="Amherst long weekend retreat" checked><label for="e1">Amherst long weekend retreat, Fri 22 to Mon 25 Jan 2027, Amherst (venue to be confirmed)</label></div>
-        <div class="ev"><input type="checkbox" id="e2" name="event" value="Future retreats"><label for="e2">Future retreats, keep me in the loop</label></div>
-        <div class="ev"><input type="checkbox" id="e3" name="event" value="Something else"><label for="e3">Something else</label></div>
-      </div>
-      <label class="field" style="margin-top:20px"><span>If there is a particular retreat you are asking about, which one?</span><input type="text" name="which" placeholder="For example, a day retreat or an overnight retreat"></label>
+      <label class="choice"><input type="radio" name="commitment" value="booking" checked><b>I'm coming</b><small>We will ask a few more questions so we can plan food, camping and lifts.</small></label>
+      <label class="choice"><input type="radio" name="commitment" value="interested"><b>I am interested, keep me posted</b><small>No commitment. We will send you the details as they are confirmed.</small></label>
+      <label class="choice"><input type="radio" name="commitment" value="question"><b>I have a question</b><small>Type it below and we will get back to you.</small></label>
+      <label class="field" id="places-field" style="margin-top:18px"><span>How many people, including you?</span><select name="places"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
     </section>
 
     <section class="card booking-only">
-      <h2 class="section">Getting there and staying, for the January retreat</h2>
+      <h2 class="section">Getting there and staying</h2>
       <div class="row2">
-        <label class="field"><span>Which day are you arriving?</span><select name="arrival_day"><option value="">Please choose</option><option>Friday 22 January</option><option>Saturday 23 January</option><option>Sunday 24 January</option><option>Not sure yet</option></select></label>
-        <label class="field"><span>About what time?</span><input type="text" name="arrival_time" placeholder="For example, 4pm Friday or 9am Saturday"></label>
+        <label class="field"><span>Arriving</span><select name="arrival_day"><option value="">Please choose</option><option>Friday 22 January</option><option>Saturday 23 January</option><option>Sunday 24 January</option><option>Not sure yet</option></select></label>
+        <label class="field"><span>Leaving</span><select name="departure_day" aria-describedby="err-leaving"><option value="">Please choose</option><option>Friday 22 January</option><option>Saturday 23 January</option><option>Sunday 24 January</option><option>Monday 25 January</option><option>Not sure yet</option></select><span class="field-error" id="err-leaving" aria-live="polite"></span></label>
       </div>
-      <label class="field" style="margin-top:18px"><span>Where will you stay?</span><select name="accommodation"><option value="">Please choose</option><option>Camping on site</option><option>Hotel or guesthouse nearby</option><option>I'll arrange my own</option><option>I'm coming for the day, no accommodation needed</option><option>Not sure yet</option></select><span class="hint">Camping is simple. Toilets and a water supply are being sorted for January; we will tell everyone who signs up exactly what to expect.</span></label>
-      <div role="group" aria-labelledby="heading-travel" style="margin-top:22px">
-        <h3 class="section" id="heading-travel">Getting there</h3>
-        <label class="choice"><input type="radio" name="transport" value="offer"><b>I'm driving and can offer lifts</b><small>Tell us where you're coming from and we'll try to match you with someone.</small></label>
+      <label class="field"><span>About what time will you arrive?</span><input type="text" name="arrival_time" placeholder="For example, 4pm"></label>
+      <label class="field"><span>Where will you stay?</span><select name="accommodation"><option value="">Please choose</option><option>Camping on site</option><option>Hotel or guesthouse nearby</option><option>I'll arrange my own</option><option>I'm coming for the day, no accommodation needed</option><option>Not sure yet</option></select><span class="hint">Camping is simple. Toilets and a water supply are being sorted for January; we will tell everyone who signs up exactly what to expect.</span></label>
+      <div class="field" id="camping-nights-field" role="group" aria-labelledby="nights-label"><span id="nights-label">Which nights would you camp?</span>
+        <div class="events">
+          <div class="ev"><input type="checkbox" id="night-fri" name="camping_nights" value="Friday"><label for="night-fri">Friday</label></div>
+          <div class="ev"><input type="checkbox" id="night-sat" name="camping_nights" value="Saturday"><label for="night-sat">Saturday</label></div>
+          <div class="ev"><input type="checkbox" id="night-sun" name="camping_nights" value="Sunday"><label for="night-sun">Sunday</label></div>
+        </div>
+      </div>
+      <div role="group" aria-labelledby="heading-travel" style="margin-top:26px">
+        <h3 class="section" id="heading-travel">How will you get there?</h3>
+        <label class="choice"><input type="radio" name="transport" value="offer"><b>I'm driving and can offer lifts</b></label>
         <label class="choice"><input type="radio" name="transport" value="full"><b>I'm driving, no spare seats</b></label>
         <label class="choice"><input type="radio" name="transport" value="need"><b>I need a lift</b></label>
         <label class="choice"><input type="radio" name="transport" value="unsure"><b>Not sure yet</b></label>
-        <label class="field" style="margin-top:14px"><span>Travelling from</span><input type="text" name="from" placeholder="Town or suburb, for carpooling"></label>
-      <label class="field" id="spare-seats-field" style="margin-top:14px"><span>Spare seats you can offer</span><select name="spare_seats"><option value="">Please choose</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span class="hint">Only if you are offering lifts.</span></label>
+        <label class="field" id="spare-seats-field" style="margin-top:14px"><span>Spare seats you can offer</span><select name="spare_seats"><option value="">Please choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <label class="field" style="margin-top:14px"><span>Travelling from</span><input type="text" name="from" placeholder="Town or suburb"><span class="hint">So we can match people for lifts.</span></label>
       </div>
-      <label class="field" style="margin-top:18px"><span>If camping, which nights?</span><select name="camping_nights"><option value="">Please choose</option><option>Friday 22 January only</option><option>Saturday 23 January only</option><option>Sunday 24 January only</option><option>Friday and Saturday nights</option><option>Saturday and Sunday nights</option><option>Friday, Saturday and Sunday nights</option><option>Not camping</option><option>Not sure yet</option></select></label>
-      <label class="field" style="margin-top:14px"><span>Emergency contact (name and phone)</span><input type="text" name="emergency_contact" placeholder="Someone we can reach on the day"></label>
     </section>
 
     <section class="card booking-only">
       <h2 class="section">To look after you</h2>
-      <label class="field"><span>Dietary needs</span><input type="text" name="dietary" placeholder="For example, gluten free, vegetarian, allergies"><span class="hint">This helps us plan food. Please include anything we should know.</span></label>
-
-      <label class="field"><span>Anything you need to feel comfortable coming?</span><textarea name="needs" placeholder="Accessibility, practical needs, or anything else you would like us to know" autocapitalize="sentences"></textarea></label>
-      <label class="field"><span>Have you been to a Sangha retreat before?</span><select name="before"><option value="">Please choose</option><option>Yes</option><option>No, this would be my first</option><option>Not sure</option></select><span class="hint">This helps us keep our list current.</span></label>
-    </section>
-
-    <section class="card booking-only">
-      <h2 class="section">For the day</h2>
-      <label class="field"><span>Additional guests (names, ages, dietary)</span><textarea name="guests" placeholder="If you are bringing family or friends, list them here" autocapitalize="sentences"></textarea><span class="hint">Optional. Helps us plan food and space for more than one place.</span></label>
-      <div role="group" aria-labelledby="heading-help" style="margin-top:18px">
-        <h3 class="section" id="heading-help">Helping out</h3>
-        <p class="note">Setting up and meal preparation help is welcome. Tell us below what you can bring or help with.</p>
-      </div>
-      <label class="field" style="margin-top:14px"><span>What can you bring or help with?</span><input type="text" name="can_bring" placeholder="For example, help setting up, cooking, chairs, shade structure"></label>
+      <label class="field" id="guests-field"><span>Who is coming with you?</span><textarea name="guests" placeholder="Names, ages of any children, and any food needs" autocapitalize="sentences"></textarea></label>
+      <label class="field"><span>Food needs</span><input type="text" name="dietary" placeholder="For example, vegetarian, gluten free, nut allergy"></label>
+      <label class="field"><span>Anything you need to feel comfortable coming?</span><textarea name="needs" placeholder="Accessibility, health, or anything else you would like us to know" autocapitalize="sentences"></textarea><span class="hint">Optional. Only the crew running the retreat will see this.</span></label>
+      <label class="field"><span>Emergency contact</span><input type="text" name="emergency_contact" placeholder="Name and phone number"><span class="hint">Someone who is not coming with you.</span></label>
+      <label class="field"><span>Have you been to one of our retreats before?</span><select name="before"><option value="">Please choose</option><option>Yes</option><option>No, this would be my first</option><option>Not sure</option></select></label>
+      <label class="field"><span>Would you like to bring or help with anything?</span><input type="text" name="can_bring" placeholder="For example, setting up, cooking, chairs, shade"><span class="hint">Always welcome, never expected.</span></label>
     </section>
 
     <section class="card">
-      <h2 class="section">Keeping in touch</h2>
-      <label class="checkline"><input type="checkbox" name="consent" checked><span>I am happy to be contacted about future retreats and gatherings.</span></label>
-      <label class="checkline"><input type="checkbox" name="confirm"><span>I understand I can let you know if my plans change.</span></label>
-      <label class="field" style="margin-top:20px"><span>Your question or anything else you would like to say</span><textarea name="message" placeholder="We read every message" autocapitalize="sentences"></textarea></label>
-      <button class="submit" type="submit">Send my details</button>
+      <h2 class="section">Anything else?</h2>
+      <!-- Must match "event" in retreats.js in the private repo. -->
+      <input type="hidden" name="event" value="Amherst long weekend retreat">
+      <label class="field"><span id="message-label">Questions or anything you would like to say</span><textarea name="message" placeholder="We read every message" autocapitalize="sentences" aria-describedby="err-message"></textarea><span class="field-error" id="err-message" aria-live="polite"></span></label>
+      <label class="checkline"><input type="checkbox" name="consent"><span>Tell me about future retreats and gatherings too.</span></label>
+      <button class="submit" type="submit" style="margin-top:14px">Send my details</button>
       <div class="form-error hidden" id="form-error" role="alert" aria-live="assertive" tabindex="-1" style="margin-top:12px;padding:14px 16px;border-left:3px solid #b33a3a;background:#fbe9e9;color:#7a1f1f;font-size:.9rem;"></div>
-      <p class="note">We will only use these details for retreats and gatherings. You can ask us to remove them at any time. We usually reply within a couple of days.</p>
+      <p class="note">If your plans change, just email us.</p>
     </section>
   </form>
 
   <section class="done" id="done" role="status" aria-live="polite" tabindex="-1">
     <p class="done-kicker">Sent</p>
     <h2>Thank you, your details are on their way.</h2>
-    <p>We will be in touch soon with the next steps. If you have a question, we usually reply within a couple of days.</p>
+    <p>One of the crew will be in touch with the next steps. If you have a question, we usually reply within a couple of days.</p>
     <p>If anything changes or you need to add something, email <a href="mailto:dharmacircleretreats@gmail.com">dharmacircleretreats@gmail.com</a>.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="index.html">Back to the gathering</a>
@@ -241,7 +227,11 @@
   const transportRadios = document.querySelectorAll('input[name="transport"]');
   const spareSeatsField = document.getElementById('spare-seats-field');
   const accommodationSelect = form.querySelector('select[name="accommodation"]');
-  const campingNightsField = form.querySelector('select[name="camping_nights"]')?.closest('.field');
+  const campingNightsField = document.getElementById('camping-nights-field');
+  const guestsField = document.getElementById('guests-field');
+  const messageInput = form.querySelector('textarea[name="message"]');
+  const arrivalSelect = form.querySelector('select[name="arrival_day"]');
+  const leavingSelect = form.querySelector('select[name="departure_day"]');
 
   function setControlsDisabled(container, disabled) {
     container.querySelectorAll('input, select, textarea').forEach((el) => { el.disabled = disabled; });
@@ -265,13 +255,26 @@
   }
 
   function syncCampingNights() {
-    if (!campingNightsField) return;
-    const val = accommodationSelect ? accommodationSelect.value : '';
+    const val = accommodationSelect.value;
     const show = val === 'Camping on site' || val === 'Not sure yet';
     campingNightsField.classList.toggle('hidden', !show);
-    const sel = campingNightsField.querySelector('select');
-    if (sel) sel.disabled = !show;
-    if (!show && sel) sel.value = '';
+    setControlsDisabled(campingNightsField, !show);
+  }
+
+  // Only ask who else is coming when there is someone else.
+  function syncGuests() {
+    const show = Number(placesSelect.value) > 1;
+    guestsField.classList.toggle('hidden', !show);
+    setControlsDisabled(guestsField, !show);
+  }
+
+  // Leaving before arriving would throw out the numbers for food.
+  function checkLeaving() {
+    const days = Array.from(leavingSelect.options).map((o) => o.text);
+    const wrong = arrivalSelect.value && leavingSelect.value &&
+      days.indexOf(leavingSelect.value) < days.indexOf(arrivalSelect.value) && arrivalSelect.value !== 'Not sure yet';
+    leavingSelect.setCustomValidity(wrong ? 'This is before the day you arrive.' : '');
+    syncFieldError(leavingSelect, 'err-leaving');
   }
 
   function syncCommitment() {
@@ -285,13 +288,23 @@
     if (show) {
       syncSpareSeats();
       syncCampingNights();
+      syncGuests();
     }
+    const asking = !!checked && checked.value === 'question';
+    messageInput.required = asking;
+    document.getElementById('message-label').textContent = asking
+      ? 'Your question' : 'Questions or anything you would like to say';
+    if (!asking) syncFieldError(messageInput, 'err-message');
     if (typeof syncProgress === 'function') syncProgress();
   }
 
   commitmentRadios.forEach((r) => r.addEventListener('change', syncCommitment));
   transportRadios.forEach((r) => r.addEventListener('change', syncSpareSeats));
-  if (accommodationSelect) accommodationSelect.addEventListener('change', syncCampingNights);
+  accommodationSelect.addEventListener('change', syncCampingNights);
+  placesSelect.addEventListener('change', syncGuests);
+  arrivalSelect.addEventListener('change', checkLeaving);
+  leavingSelect.addEventListener('change', checkLeaving);
+  messageInput.addEventListener('input', () => syncFieldError(messageInput, 'err-message'));
   syncCommitment();
 
   function visibleSections() {
@@ -341,8 +354,9 @@
   const phoneInput = form.querySelector('input[name="phone"]');
   nameInput.addEventListener('input', () => nameInput.setCustomValidity(nameInput.value.trim().length >= 2 ? '' : 'Please enter your first and last name.'));
   phoneInput.addEventListener('input', () => {
-    const v = phoneInput.value.trim();
-    phoneInput.setCustomValidity(v === '' || /^(?:\+61\s?(?:[0-9]\s?){9}|04[0-9]{8})$/.test(v) ? '' : 'Please enter a valid Australian mobile, 04... or +61...');
+    // Any way of writing a number is fine; just catch obvious slips.
+    const digits = phoneInput.value.replace(/\D/g, '').length;
+    phoneInput.setCustomValidity(phoneInput.value.trim() === '' || (digits >= 8 && digits <= 15) ? '' : 'Please check the phone number.');
   });
 
   // Inline validation messages (additive, does not override browser validation)
@@ -387,24 +401,21 @@
         commitment: fd.get('commitment') || '',
         places: fd.get('places') || '1',
         event: eventValues,
-        which: fd.get('which') || '',
         arrival_day: fd.get('arrival_day') || '',
+        departure_day: fd.get('departure_day') || '',
         arrival_time: fd.get('arrival_time') || '',
         accommodation: fd.get('accommodation') || '',
         transport: fd.get('transport') || '',
         from: fd.get('from') || '',
         spare_seats: fd.get('spare_seats') || '',
-        camping_nights: fd.get('camping_nights') || '',
+        camping_nights: fd.getAll('camping_nights').join(', '),
         emergency_contact: fd.get('emergency_contact') || '',
         guests: fd.get('guests') || '',
-        bringing_tree: fd.get('bringing_tree') || '',
-        tree_details: fd.get('tree_details') || '',
         can_bring: fd.get('can_bring') || '',
         dietary: fd.get('dietary') || '',
         needs: fd.get('needs') || '',
         before: fd.get('before') || '',
         consent: form.querySelector('input[name="consent"]')?.checked || false,
-        confirm: form.querySelector('input[name="confirm"]')?.checked || false,
         message: fd.get('message') || '',
         _honey: fd.get('_honey') || '',
       };
@@ -417,7 +428,7 @@
       if (!res.ok) throw new Error(data.error || 'Request failed');
       showDone();
     } catch (err) {
-      errorEl.innerHTML = 'Sorry, something went wrong sending your details. Please try again, or <a href="mailto:dharmacircleretreats@gmail.com">email us directly</a>.';
+      errorEl.innerHTML = 'Sorry, something went wrong sending your details. Your answers are still here. Please try again, or <a href="mailto:dharmacircleretreats@gmail.com">email us directly</a>.';
       errorEl.classList.remove('hidden');
       form.removeAttribute('aria-busy');
       submit.disabled = false;

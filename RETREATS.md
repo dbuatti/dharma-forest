@@ -17,18 +17,18 @@ retreat's form. Nothing is overwritten without an archive copy first.
    pattern). Commit that first, separately.
 2. Copy `form-template.html` to `signup.html` and fill in every `REPLACE`
    marker: title, meta/JSON-LD dates, the gathering details, intro text,
-   the pre-ticked `event` checkbox, arrival-day and camping-night options,
+   the hidden `event` value, arriving, leaving and camping-night options,
    and any retreat-specific section (e.g. December's tree question).
 3. Keep the form posting to `https://dharma-circle-private.vercel.app/api/signups`.
    Do not add any Supabase key to the page. Field names must stay compatible
    with `api/signups.js` in the private repo.
-4. Add the new `event` value to the known list in the private
-   `signups.html`, and add a row to the table above.
+4. Add the retreat to `retreats.js` in the private repo (`event` and the
+   day names must match the form exactly), and a row to the table above.
 5. Update the home page (`index.html`) to the new gathering: Sam's update,
    dates, venue as currently known, sign-up link. Remove the previous
    gathering's specifics (times, what to bring, address if unconfirmed).
 6. Push, then verify live: the new form renders with the new event
-   pre-ticked, the home page links to it, and the archived form still
+   value, the home page links to it, and the archived form still
    loads with its banner.
 
 ## Recovery

@@ -14,16 +14,16 @@ Full checklist in `RETREATS.md`. In short:
    banner and `noindex,nofollow`, commit separately.
 2. Copy `form-template.html` (now the API-based version, marked
    `noindex`, with `REPLACE` markers) to `signup.html` and fill every
-   marker: retreat name/dates/place, the pre-ticked `event` checkbox,
-   arrival-day and camping-night options, and any retreat-specific
+   marker: retreat name/dates/place, the hidden `event` value,
+   arriving, leaving and camping-night options, and any retreat-specific
    section.
 3. Keep posting to the private sign-ups API
    (`https://dharma-circle-private.vercel.app/api/signups`) so responses
    appear in the admin viewer. Field names must stay compatible with
    `api/signups.js`. Never put a Supabase key in the page (the anon key
    in the private viewer is a separate, RLS-protected thing).
-4. Add the new `event` value to the known list in the private
-   `signups.html` viewer, and a row to `RETREATS.md`.
+4. Add the retreat to `retreats.js` in the private repo (`event` and the
+   day names must match the form exactly), and a row to `RETREATS.md`.
 5. Update the home page (`index.html`) to the new gathering and push.
    Verify live before announcing.
 
@@ -32,8 +32,9 @@ Full checklist in `RETREATS.md`. In short:
 - Inline form with no iframe, so it scrolls naturally on iPhone.
 - Conditional fields: “I am interested” or “I have a question” hides the
   booking-only sections (arrival, care, day); “How many people?” hides
-  unless “I’m coming”; spare seats only when offering lifts; camping
-  nights only for camping or not-sure-yet.
+  unless “I’m coming”; who is coming with you only for two or more; spare
+  seats only when offering lifts; camping nights only for camping or
+  not-sure-yet.
 - Sticky progress bar that names the current section and adapts to hidden
   sections; confirmation panel sits outside the form so hiding the form on
   success cannot hide the confirmation.
