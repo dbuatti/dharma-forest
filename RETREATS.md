@@ -27,6 +27,8 @@ retreat's form. Nothing is overwritten without an archive copy first.
 5. Update the home page (`index.html`) to the new gathering: Sam's update,
    dates, venue as currently known, sign-up link. Remove the previous
    gathering's specifics (times, what to bring, address if unconfirmed).
+   Copy `january-2027.ics`, change its dates, details and `UID`, and point the
+   calendar links in `index.html` and `signup.html` at the new file.
 6. Push, then verify live: the new form renders with the new event
    value, the home page links to it, and the archived form still
    loads with its banner.

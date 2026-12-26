@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dharma Circle//Retreats//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:amherst-january-2027@dharmacircleretreats
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270126
+SUMMARY:Dharma Circle retreat\, Amherst
+LOCATION:Amherst\, Victoria (venue to be confirmed)
+DESCRIPTION:Arrive from late afternoon on Friday 22 January.\nFull days on
+  Saturday and Sunday.\nGentle finish on Monday 25 January.\n\nLatest news:
+  https://dbuatti.github.io/dharma-forest/
+URL:https://dbuatti.github.io/dharma-forest/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
