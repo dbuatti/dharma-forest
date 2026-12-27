@@ -89,13 +89,15 @@
     note.style.cssText = 'position:sticky;top:0;z-index:50;margin:0;text-align:center';
     document.body.prepend(note);
     window.dcPreview = true;
+    // Following a link would leave the preview for the real, working form.
+    document.addEventListener('click', function (e) { if (e.target.closest('a')) e.preventDefault(); });
     window.addEventListener('message', function (e) {
-      // Only the crew site that opened this window may fill it in.
-      if (!window.opener || e.source !== window.opener || (e.origin !== CREW && e.origin !== location.origin)) return;
+      // Only the crew site, showing this page in a frame, may fill it in.
+      if (e.source !== window.parent || (e.origin !== CREW && e.origin !== location.origin)) return;
       if (e.data && e.data.type === 'dc-preview') apply(e.data.retreat);
     });
-    if (window.opener) { window.opener.postMessage('dc-preview-ready', '*'); return; }
-    note.textContent = 'The preview has closed. This is the saved version. Go back to the edit page to preview again.';
+    if (window.parent !== window) { window.parent.postMessage('dc-preview-ready', '*'); return; }
+    note.textContent = 'This is the saved version. To preview changes, use the edit page on the crew site.';
   }
 
   // Last visit's copy first, so a returning visitor sees no change of words.
