@@ -10,28 +10,19 @@ retreat's form. Nothing is overwritten without an archive copy first.
 | Dharma Forest planting day | Sun 6 Dec 2026 | `signup-2026-12-dharma-forest.html` | `Dharma Forest planting day` | Finished. Archived, banner says closed, noindex. Responses still in the sign-ups viewer under its event value. |
 | Amherst long weekend retreat | Fri 22 – Mon 25 Jan 2027 | `signup.html` (live now); `signup-amherst-january-2027.html` redirects to it | `Amherst long weekend retreat` | Live. Venue TBC (Talbot Hall appeal pending, farm working plan); Monday finish time and cost still to confirm with Sam. |
 
-## Rolling over to a new retreat
+## Changing the retreat or its form
 
-1. Copy the current `signup.html` to `signup-YYYY-MM-<slug>.html` and add
-   the finished banner + `noindex` (see the December archive for the exact
-   pattern). Commit that first, separately.
-2. Copy `form-template.html` to `signup.html` and fill in every `REPLACE`
-   marker: title, meta/JSON-LD dates, the gathering details, intro text,
-   the hidden `event` value, arriving, leaving and camping-night options,
-   and any retreat-specific section (e.g. December's tree question).
-3. Keep the form posting to `https://dharma-circle-private.vercel.app/api/signups`.
-   Do not add any Supabase key to the page. Field names must stay compatible
-   with `api/signups.js` in the private repo.
-4. Add the retreat to `retreats.js` in the private repo (`event` and the
-   day names must match the form exactly), and a row to the table above.
-5. Update the home page (`index.html`) to the new gathering: Sam's update,
-   dates, venue as currently known, sign-up link. Remove the previous
-   gathering's specifics (times, what to bring, address if unconfirmed).
-   Copy `january-2027.ics`, change its dates, details and `UID`, and point the
-   calendar links in `index.html` and `signup.html` at the new file.
-6. Push, then verify live: the new form renders with the new event
-   value, the home page links to it, and the archived form still
-   loads with its banner.
+Since 27 Dec 2026 this is done on the crew site, not here: Retreats, then
+Edit (or "Start a new retreat"). `retreat.js` fills `index.html` and
+`signup.html` with whichever retreat is set to show on the public site.
+
+What still needs code when a new retreat goes on show:
+
+1. The fallback words in `index.html` and `signup.html`, seen only if the
+   crew site cannot be reached, and `january-2027.ics`.
+2. The `<title>`, description, `og:`/`twitter:` tags, JSON-LD and
+   `og-image.png`. Link previews and search engines read these.
+3. A new row in the table above.
 
 ## Recovery
 

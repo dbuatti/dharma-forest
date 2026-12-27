@@ -75,7 +75,7 @@
   </div>
   <div class="hero-inner">
     <p class="eyebrow">Dharma Circle, Amherst</p>
-    <h1>Amherst long weekend retreat, 22 to 25 January</h1>
+    <h1 data-r="heading">Amherst long weekend retreat, 22 to 25 January</h1>
     <p class="mantra">The heart of freedom is love.</p>
   </div>
 </header>
@@ -84,13 +84,14 @@
 
   <div class="cover-card">
     <dl class="facts-strip">
-      <div><dt>When</dt><dd>22–25 January 2027</dd></div>
-      <div><dt>Where</dt><dd>Amherst, venue to be confirmed</dd></div>
-      <div><dt>Shape</dt><dd>Full days Saturday and Sunday</dd></div>
-      <div><dt>Staying</dt><dd>Camping on site or local</dd></div>
+      <div><dt>When</dt><dd data-r="short_dates">22 to 25 January 2027</dd></div>
+      <div data-r-wrap><dt>Where</dt><dd data-r="where">Amherst, Victoria. Venue to be confirmed</dd></div>
+      <div data-r-wrap><dt>Shape</dt><dd data-r="shape">Full days Saturday and Sunday</dd></div>
+      <div data-r-wrap><dt>Staying</dt><dd data-r="staying">Camping on site or local</dd></div>
     </dl>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="signup.html">Sign up for January</a>
+    <p class="note" data-r-when="closed" data-r="closed_message" style="display:none"></p>
+    <div class="cta-row" data-r-when="open">
+      <a class="btn btn-primary" href="signup.html" data-r="signup_label">Sign up for January</a>
       <p class="note">Two minutes: who is coming, which days, and whether you need camping or a lift.</p>
     </div>
   </div>
@@ -98,18 +99,22 @@
   <div class="letter">
     <p>Hi everyone,</p>
 
+    <div data-r="letter">
     <p>An update on the January retreat dates. The Talbot Hall Committee declined our booking (long story), but we have appealed the decision and are still waiting to hear back.</p>
 
     <p>So in light of this, let’s plan for at least an all-day Saturday and Sunday program (23rd and 24th), with a gentle finish on Monday 25th. It might all be at the farm. Arrival is welcome from Friday late afternoon.</p>
 
     <p>We will update everyone as soon as we hear more about the venue.</p>
+    </div>
 
+    <div data-r-when="open">
     <h2>Please sign up</h2>
-    <p>So we know who is coming and can plan food, camping and lifts, <a href="signup.html">please sign up</a>. The form asks which days you hope to come and where you would stay. The Monday finish time is still to be confirmed, and we will write to everyone who signs up before the retreat.</p>
+    <p>So we know who is coming and can plan food, camping and lifts, <a href="signup.html">please sign up</a>. The form asks which days you hope to come and where you would stay. We will write to everyone who signs up before the retreat.</p>
     <p>If the form doesn’t work, you’re welcome to reply to Sam in the WhatsApp group instead.</p>
+    </div>
 
     <h2>When &amp; where</h2>
-    <ol class="days">
+    <ol class="days" data-r="days">
       <li class="day">
         <span class="day-date">Fri 22 Jan</span>
         <span class="day-what"><b>Arrival welcome, set up camp</b><span>From late afternoon</span></span>
@@ -127,15 +132,17 @@
         <span class="day-what"><b>Gentle finish</b><span>Finish time to be confirmed</span></span>
       </li>
     </ol>
-    <p class="days-note">Amherst, Victoria. The venue is to be confirmed while the Talbot Hall appeal is decided; we are planning on the basis that the retreat will be at the farm. Simple camping, or local accommodation if you prefer. <a href="january-2027.ics">Add the dates to your calendar</a>.</p>
+    <p class="days-note"><span data-r="where_note">The venue is to be confirmed while the Talbot Hall appeal is decided; we are planning on the basis that the retreat will be at the farm. Simple camping, or local accommodation if you prefer.</span> <a href="january-2027.ics" data-r-ics>Add the dates to your calendar</a>.</p>
 
+    <div data-r-wrap>
     <h2>What to bring</h2>
-    <ul class="bring-grid">
-      <li><b>Yoga mat and meditation cushion</b>, and a blanket or two if you’d like them for sitting.</li>
-      <li><b>A water bottle.</b> Water is precious in the countryside, so please bring what you’ll need to drink.</li>
+    <ul class="bring-grid" data-r="bring">
+      <li><b>Yoga mat and meditation cushion:</b> plus a blanket or two if you’d like them for sitting.</li>
+      <li><b>A water bottle:</b> water is precious in the countryside, so please bring what you’ll need to drink.</li>
       <li><b>Sun protection:</b> a sun hat, sunscreen and sunglasses.</li>
-      <li><b>Mosquito repellent</b>, a warm layer for the morning, and a torch if you’re camping.</li>
+      <li><b>Mosquito repellent:</b> also a warm layer for the morning, and a torch if you’re camping.</li>
     </ul>
+    </div>
 
     <h2>Communications</h2>
     <p>We are likely to add everyone to a WhatsApp group for easy communications close to the date. If this doesn’t work for you, please let us know.</p>
@@ -144,7 +151,7 @@
 
     <p>Thank you.</p>
 
-    <p><a class="btn btn-primary" href="signup.html">Sign up for January</a></p>
+    <p data-r-when="open"><a class="btn btn-primary" href="signup.html" data-r="signup_label">Sign up for January</a></p>
 
     <p>Love ❤️ 🙏🏽<br>Sam and the Dharma Circle crew</p>
   </div>
@@ -166,6 +173,7 @@
 </footer>
 
 <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">&#8593;</button>
+<script src="retreat.js"></script>
 <script src="site.js" defer></script>
 </body>
 </html>
