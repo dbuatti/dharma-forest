@@ -11,8 +11,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://dbuatti.github.io/dharma-forest/signup.html">
 <meta property="og:site_name" content="Dharma Circle">
@@ -66,7 +64,7 @@
 <header class="hero narrow-hero">
   <div class="topbar">
     <a class="brand" href="index.html">Dharma Circle</a>
-        <nav class="nav" aria-label="Primary">
+    <nav class="nav" aria-label="Primary">
       <a href="index.html">The gathering</a>
       <a href="trees.html">Our trees</a>
       <a class="cta active" aria-current="page" href="signup.html">Sign up</a>
@@ -224,7 +222,6 @@
   const progressSteps = Array.from(progressBar.querySelectorAll('.step'));
   const progressLabel = document.getElementById('progress-label');
   const progressCount = document.getElementById('progress-count');
-  const introNote = document.querySelector('.form-intro-note');
 
   const commitmentRadios = document.querySelectorAll('input[name="commitment"]');
   const placesField = document.getElementById('places-field');
@@ -348,10 +345,9 @@
   syncProgress();
 
   function showDone() {
-    form.style.display = 'none';
     form.removeAttribute('aria-busy');
-    progressWrap.classList.add('hidden');
-    if (introNote) introNote.classList.add('hidden');
+    // The form and the notes around it.
+    form.closest('[data-r-when]').classList.add('hidden');
     done.classList.add('show');
     done.scrollIntoView({ block: 'start', behavior: 'auto' });
     done.focus({ preventScroll: true });
@@ -484,10 +480,12 @@
         body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || 'Request failed');
+      if (!res.ok) throw Object.assign(new Error(data.error || 'Request failed'), { fixable: res.status === 400 && !!data.error });
       showDone();
     } catch (err) {
-      errorEl.innerHTML = 'Sorry, something went wrong sending your details. Your answers are still here. Please try again, or <a href="mailto:dharmacircleretreats@gmail.com">email us directly</a>.';
+      // A 400 says which answer to fix; trying again would not help.
+      if (err.fixable) errorEl.textContent = err.message + ' Your answers are still here.';
+      else errorEl.innerHTML = 'Sorry, something went wrong sending your details. Your answers are still here. Please try again, or <a href="mailto:dharmacircleretreats@gmail.com">email us directly</a>.';
       errorEl.classList.remove('hidden');
       form.removeAttribute('aria-busy');
       submit.disabled = false;
