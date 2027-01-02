@@ -5,6 +5,10 @@ retreat's form; finished forms are frozen as archive files. See
 `RETREATS.md` for the registry and the rollover checklist. Nothing is
 overwritten without an archive copy first.
 
+> Since 27 Dec 2026 a new retreat and its form are set up on the crew site
+> (Retreats, then "Start a new retreat"). The steps below are only for a form
+> that page cannot make. See `RETREATS.md`.
+
 ## How to create the form for a new retreat
 
 Full checklist in `RETREATS.md`. In short:
